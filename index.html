@@ -486,7 +486,7 @@ var GAMES=[
 {key:"janken",name:"じゃんけん大会",cat:"運・読み合い",icon:"✊",color:"#ffe9d6",time:32,cpu:[0,0],desc:"全員同時じゃんけん",how:"全員同時に出します。勝った相手1人につき+10点×5回。読み合いが大事！"},
 {key:"whack",name:"もぐらたたき",cat:"タップ・アクション",icon:"🐹",color:"#f3e2c7",time:20,cpu:[12,28],desc:"モグラ+1、爆弾-2",how:"モグラをタップで+1点。爆弾を叩くと-2点！20秒勝負。"},
 {key:"star-tap",name:"星あつめタップ",cat:"タップ・アクション",icon:"⭐",color:"#fff3c4",time:20,cpu:[90,200],desc:"動く星をタップ、爆弾回避",how:"動く星をタップで+10点。爆弾をタップすると-20点。"},
-{key:"hurdle",name:"ハードル走",cat:"タップ・アクション",icon:"🏅",color:"#d9f4e8",time:25,cpu:[60,140],desc:"タップでジャンプ",how:"ハードルが来たらタップでジャンプ！越えたら+10点、ぶつかると減速。"},
+{key:"hurdle",name:"ハードル走",cat:"タップ・アクション",icon:"🏅",color:"#d9f4e8",time:25,cpu:[60,140],desc:"タップでジャンプ",how:"ハードルは全15個。来たらタップでジャンプ！越えたら+10点。"},
 {key:"coin-collect",name:"コインあつめ",cat:"移動",icon:"🪙",color:"#fff3c4",time:30,cpu:[0,0],desc:"移動してコインを集める",how:"十字キー・ドラッグ・矢印キーで移動してコインを集めよう。みんなの位置が見えます。"},
 {key:"tag",name:"鬼ごっこタグ",cat:"移動",icon:"👹",color:"#ffe3ec",time:30,cpu:[0,0],desc:"鬼から逃げ切れ",how:"鬼に触れると鬼が交代。鬼でない時間がスコアです。みんなの位置が見えます。"}
 ];
@@ -2214,37 +2214,56 @@ ENGINES["star-tap"]=function(ctx){
   ctx.timeout(function(){ctx.finish();},ctx.g.time*1000);
 };
 ENGINES["hurdle"]=function(ctx){
+  /* 端末差対策: ハードルは全15個固定。出現・判定はすべて経過時間で決まるので、
+     画面のリフレッシュレートや処理速度で個数・速さが変わらない */
+  var TOTAL=15,FIRST_MS=1200,GAP_MS=1500,JUMP_MS=650;
   var info=infoEl("ハードルが来たらタップでジャンプ！");
   var track=el('<div class="hurdle-track"><div class="runner">🏃</div><div class="hurdle">🚧</div><div class="ground"></div></div>');
   var area=tapArea("⬆️","タップでジャンプ！");
   ctx.stage.appendChild(info);ctx.stage.appendChild(track);ctx.stage.appendChild(area);
   var runner=track.querySelector(".runner"),hurdle=track.querySelector(".hurdle");
-  var hx=105,jumpT=0,speed=1.15,cleared=0,judged=false;
-  function resetHurdle(){hx=105;judged=false;speed=Math.min(2.1,speed+0.05);}
+  var startAt=Date.now(),cleared=0,judged={},jumpStartAt=-99999,shown=0;
+  function travelMs(i){return 1450-i*28;} /* 後半ほど少し速い（全端末共通） */
+  function spawnAt(i){return FIRST_MS+i*GAP_MS;}
+  function crossAt(i){return spawnAt(i)+travelMs(i)*(86/113);} /* ランナー位置(19%)に来る時刻 */
+  press(area,function(){
+    var now=Date.now();
+    if(now-jumpStartAt>JUMP_MS)jumpStartAt=now;
+  });
   ctx.interval(function(){
     if(ctx.done)return;
-    hx-=speed;
-    hurdle.style.left=hx+"%";
-    if(jumpT>0){
-      jumpT-=0.045;
-      var h=Math.sin(Math.max(0,jumpT)*Math.PI)*64;
-      runner.style.bottom=(12+h)+"px";
-    }else runner.style.bottom="12px";
-    if(!judged&&hx<24&&hx>14){
-      judged=true;
-      if(jumpT>0.18&&jumpT<0.85){
-        cleared++;ctx.setScore(cleared*10);
-        info.textContent=cleared+"個クリア！ "+ctx.score+"点";
-      }else{
-        info.textContent="ぶつかった！";
-        runner.textContent="💥";
-        ctx.timeout(function(){runner.textContent="🏃";},500);
+    var t=Date.now()-startAt;
+    /* ジャンプの見た目（経過時間ベース） */
+    var jp=(Date.now()-jumpStartAt)/JUMP_MS;
+    runner.style.bottom=(jp>=0&&jp<=1?12+Math.sin(jp*Math.PI)*64:12)+"px";
+    /* 判定（ハードルがランナー位置に来た時刻で固定） */
+    for(var i=0;i<TOTAL;i++){
+      if(!judged[i]&&t>=crossAt(i)){
+        judged[i]=true;shown++;
+        var phase=(startAt+crossAt(i)-jumpStartAt)/JUMP_MS;
+        if(phase>0.18&&phase<0.85){
+          cleared++;ctx.setScore(cleared*10);
+          info.textContent="成功！";
+        }else{
+          info.textContent="失敗！";
+          runner.textContent="💥";
+          ctx.timeout(function(){runner.textContent="🏃";},500);
+        }
       }
     }
-    if(hx<-8)resetHurdle();
+    /* 表示中のハードル（位置は経過時間から計算） */
+    var cur=-1;
+    for(var j=0;j<TOTAL;j++){
+      if(t>=spawnAt(j)&&t<=spawnAt(j)+travelMs(j)){cur=j;break;}
+    }
+    if(cur<0){hurdle.style.display="none";}
+    else{
+      hurdle.style.display="";
+      hurdle.style.left=(105-113*((t-spawnAt(cur))/travelMs(cur)))+"%";
+    }
   },16);
-  press(area,function(){if(jumpT<=0)jumpT=1;});
-  ctx.timeout(function(){ctx.finish(cleared*10);},ctx.g.time*1000);
+  /* 最後のハードルの判定が終わったら終了（全端末で同じ時刻） */
+  ctx.timeout(function(){ctx.finish(cleared*10);},crossAt(TOTAL-1)+900);
 };
 /* 移動系共通（仮想ジョイスティック） */
 function movementEngine(ctx,opt){
