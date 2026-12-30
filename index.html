@@ -279,6 +279,11 @@ border-radius:18px;padding:14px 20px;font-weight:900;font-size:clamp(19px,3.4vw,
 body.display-only .result-list{width:min(760px,100%)}
 body.display-only .result-row{font-size:clamp(19px,3vw,26px);padding:16px 20px}
 body.display-only .overlay h2{font-size:clamp(32px,5vw,52px)}
+/* ===== ルール説明のOK待ち ===== */
+.ready-btn{font-size:clamp(22px,6vw,30px);padding:18px 54px;min-height:72px}
+.ready-btn:disabled{opacity:.75}
+.ready-status{font-weight:900;color:var(--ink);font-size:clamp(16px,4.4vw,20px);margin:0;text-align:center}
+.force-btn{font-size:14px;padding:10px 20px;min-height:48px}
 </style>
 </head>
 <body>
@@ -657,7 +662,7 @@ function beginGame(info,amHost){
     partyInfo:info.party||null,scores:{},phase:"intro",timers:[],intervals:[],
     participant:info.players.some(function(p){return p.id===myId;}),
     myScore:0,finishedLocal:false,engineCleanup:null,world:null,janken:null,cpuTargets:{},
-    playStartAt:Date.now()+INTRO_MS,lastScoreSent:0,onWorld:null,onJanken:null,standingsList:null};
+    playStartAt:0,readyIds:{},countdownStarted:false,lastScoreSent:0,onWorld:null,onJanken:null,standingsList:null};
   info.players.forEach(function(p){cur.scores[p.id]=0;});
   $("lobbyView").hidden=true;
   $("gameView").hidden=false;
@@ -670,45 +675,106 @@ function beginGame(info,amHost){
       /* PC表示専用ホスト: ゲームには参加せず、勝ち点ボードを表示して進行だけ管理する */
       $("stage").innerHTML='<div class="scoreboard"><h2>🏆 勝ち点ボード</h2>'+
         '<p class="sb-sub" id="sbSub"></p><div class="sb-rows" id="sbRows"></div>'+
-        '<p class="sb-note">勝ち点: 1位 4点 ／ 2位 3点 ／ 3位 2点 ／ 4位 1点</p></div>';
-      renderScoreboard();
-      var dn=3;
-      var div=setInterval(function(){dn--;var sub=$("sbSub");
-        if(sub&&dn>0)sub.textContent="「"+g.name+"」まもなくスタート… "+dn;},900);
-      cur.intervals.push(div);
-      cur.timers.push(setTimeout(function(){
-        clearInterval(div);
-        if(!cur||cur.session!==info.session)return;
-        cur.phase="play";cur.playStartAt=Date.now();
-        renderScoreboard();startTimerUi();startHostTicks(g);
-      },INTRO_MS));
+        '<p class="sb-note">勝ち点: 1位 4点 ／ 2位 3点 ／ 3位 2点 ／ 4位 1点</p>'+
+        '<button class="btn force-btn" id="forceStartBtn" type="button" style="align-self:center">全員そろわなくても開始する</button></div>';
+      renderScoreboard();updateReadyUi();
+      $("forceStartBtn").onclick=function(){hostStartCountdown();};
+      checkAllReady(); /* 人間がいなければ（CPUのみ）すぐ開始 */
       return;
     }
     cur.phase="spectate";
     $("stage").innerHTML='<div class="overlay"><h2>観戦中 👀</h2><p>「'+esc(g.name)+'」が進行中です。次のゲームから参加できます。</p><p>上の順位表示で応援しよう！</p></div>';
     return;
   }
-  /* イントロ＋カウントダウン */
+  /* ルール説明: 全員がOKを押してからカウントダウン開始 */
   var stage=$("stage");
-  stage.innerHTML='<div class="overlay"><h2>'+g.icon+" "+esc(g.name)+'</h2><p>'+esc(g.how)+'</p><div class="count" id="introCount">3</div></div>';
+  stage.innerHTML='<div class="overlay"><h2>'+g.icon+" "+esc(g.name)+'</h2><p>'+esc(g.how)+'</p>'+
+    '<button class="btn primary ready-btn" id="readyBtn" type="button">OK！準備できた</button>'+
+    '<p class="ready-status" id="readyStatus"></p>'+
+    (role==="host"?'<button class="btn force-btn" id="forceStartBtn" type="button">全員そろわなくても開始する</button>':"")+
+    '</div>';
+  $("readyBtn").onclick=pressReady;
+  if(role==="host")$("forceStartBtn").onclick=function(){hostStartCountdown();};
+  updateReadyUi();
+}
+function humanPlayers(){return cur?cur.players.filter(function(p){return !p.isCpu;}):[];}
+function waitingPlayers(){
+  return humanPlayers().filter(function(p){
+    if(cur.readyIds[p.id])return false;
+    if(role==="host"&&p.id!=="host"&&!memberById(p.id))return false; /* 退出した人は待たない */
+    return true;
+  });
+}
+function readyStatusText(){
+  if(!cur)return "";
+  var humans=humanPlayers(),waiting=waitingPlayers();
+  var done=humans.length-waiting.length;
+  if(!humans.length)return "参加者がいません";
+  if(!waiting.length)return "全員OK！まもなくスタート";
+  return "OK "+done+"／"+humans.length+"人 — 待機中: "+waiting.map(function(p){return p.name;}).join("、");
+}
+function updateReadyUi(){
+  var el=$("readyStatus");if(el)el.textContent=readyStatusText();
+  var sub=$("sbSub");
+  if(sub&&cur&&cur.phase==="intro")sub.textContent="「"+gameByKeyPure(cur.key).name+"」ルール説明中 — "+readyStatusText();
+}
+function pressReady(){
+  if(!cur||cur.phase!=="intro")return;
+  var btn=$("readyBtn");
+  if(btn){btn.disabled=true;btn.textContent="OK済み ✓ みんなを待っています";}
+  cur.readyIds[myId]=true;updateReadyUi();
+  if(role==="guest")sendToHost("ready",{session:cur.session});
+  else markReady(myId);
+}
+function markReady(id){
+  if(!isHostLogic()||!cur||cur.phase!=="intro")return;
+  cur.readyIds[id]=true;
+  if(role==="host")broadcast("ready-state",{session:cur.session,ready:Object.keys(cur.readyIds)});
+  updateReadyUi();checkAllReady();
+}
+function checkAllReady(){
+  if(!isHostLogic()||!cur||cur.phase!=="intro")return;
+  if(waitingPlayers().length===0)hostStartCountdown();
+}
+function hostStartCountdown(){
+  if(!isHostLogic()||!cur||cur.phase!=="intro"||cur.countdownStarted)return;
+  if(role==="host")broadcast("countdown",{session:cur.session});
+  startCountdown();
+}
+function startCountdown(){
+  if(!cur||cur.phase!=="intro"||cur.countdownStarted)return;
+  cur.countdownStarted=true;cur.phase="countdown";
+  var g=gameByKeyPure(cur.key),session=cur.session;
+  var stage=$("stage");
+  if(cur.participant){
+    stage.innerHTML='<div class="overlay"><h2>'+g.icon+" "+esc(g.name)+'</h2><p>全員OK！</p><div class="count" id="introCount">3</div></div>';
+  }else{
+    var fb=$("forceStartBtn");if(fb)fb.hidden=true;
+    var sub=$("sbSub");if(sub)sub.textContent="「"+g.name+"」全員OK！まもなくスタート… 3";
+  }
   var n=3;
-  var iv=setInterval(function(){n--;var el=$("introCount");if(el&&n>0)el.textContent=n;},900);
+  var iv=setInterval(function(){n--;if(n<=0)return;
+    var el=$("introCount");if(el)el.textContent=n;
+    var sub2=$("sbSub");if(sub2&&!cur.participant)sub2.textContent="「"+g.name+"」全員OK！まもなくスタート… "+n;
+  },900);
   cur.intervals.push(iv);
   cur.timers.push(setTimeout(function(){
     clearInterval(iv);
-    if(!cur||cur.session!==info.session)return;
-    cur.phase="play";
-    cur.playStartAt=Date.now();
-    stage.innerHTML="";
-    startEngine(g);
+    if(!cur||cur.session!==session||cur.phase!=="countdown")return;
+    cur.phase="play";cur.playStartAt=Date.now();
+    if(cur.participant){
+      stage.innerHTML="";
+      startEngine(g);
+      if(role==="guest"){
+        var rep=setInterval(function(){sendScoreToHost(false);},600);
+        cur.intervals.push(rep);
+      }
+      cur.timers.push(setTimeout(function(){localFinish(cur.myScore);},g.time*1000+600));
+    }else{
+      renderScoreboard();
+    }
     startTimerUi();
     if(isHostLogic())startHostTicks(g);
-    if(role==="guest"){
-      var rep=setInterval(function(){sendScoreToHost(false);},600);
-      cur.intervals.push(rep);
-    }
-    /* ローカル強制終了（エンジンが終わらなくても必ず終わる） */
-    cur.timers.push(setTimeout(function(){localFinish(cur.myScore);},g.time*1000+600));
   },INTRO_MS));
 }
 function startTimerUi(){
@@ -718,7 +784,7 @@ function startTimerUi(){
 function updateTimerUi(){
   if(!cur)return;
   var remain;
-  if(cur.phase==="intro")remain=cur.duration;
+  if(cur.phase==="intro"||cur.phase==="countdown")remain=cur.duration;
   else remain=Math.max(0,cur.duration-(Date.now()-cur.playStartAt)/1000);
   $("gameTimer").textContent="⏱ "+Math.ceil(remain)+"秒";
   $("timebar").style.width=(cur.duration?Math.max(0,Math.min(100,remain/cur.duration*100)):0)+"%";
@@ -735,8 +801,8 @@ function renderScoreboard(){
   var rowsEl=$("sbRows");if(!rowsEl||!cur)return;
   var sub=$("sbSub"),g=gameByKeyPure(cur.key);
   var medal=function(rank){return rank===1?"🥇":rank===2?"🥈":rank===3?"🥉":rank+"位";};
-  if(cur.phase==="intro"){
-    if(sub)sub.textContent="「"+(g?g.name:"")+"」まもなくスタート… 3";
+  if(cur.phase==="intro"||cur.phase==="countdown"){
+    if(sub&&cur.phase==="intro")sub.textContent="「"+(g?g.name:"")+"」ルール説明中 — "+readyStatusText();
     var cum=cur.players.map(function(p){return{id:p.id,name:p.name,total:totals[p.id]||0};})
       .sort(function(a,b){return b.total-a.total;});
     var rank=0,prev=null;
@@ -1059,6 +1125,7 @@ function onGuestMessage(id,kind,data){
   if(!m)return;
   m.lastSeen=Date.now();
   if(kind==="vote"){m.vote=gameByKeyPure(data.game)?data.game:null;broadcastState();}
+  else if(kind==="ready"&&cur&&data.session===cur.session){markReady(id);}
   else if(kind==="ping"){}
   else if(kind==="bye"){removeMember(id);}
   else if(kind==="lobby-request"){showLobbyRequest(m.name);}
@@ -1083,6 +1150,7 @@ function removeMember(id){
   if(conns[id]){try{conns[id].close();}catch(e){}delete conns[id];}
   if(m)toast(m.name+"さんが退出しました（進行中ゲームのスコアはそのまま残ります）");
   broadcastState();
+  if(cur&&cur.phase==="intro"){updateReadyUi();checkAllReady();}
 }
 function sweepMembers(){
   var now=Date.now();
@@ -1115,6 +1183,10 @@ function onHostMessage(kind,data){
     render();
   }
   else if(kind==="game-start"){beginGame(data,false);}
+  else if(kind==="ready-state"&&cur&&data.session===cur.session){
+    (data.ready||[]).forEach(function(id){cur.readyIds[id]=true;});updateReadyUi();
+  }
+  else if(kind==="countdown"&&cur&&data.session===cur.session){startCountdown();}
   else if(kind==="standings"&&cur&&data.session===cur.session){
     cur.standingsList=data.rows;renderStandings();
   }
