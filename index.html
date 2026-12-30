@@ -171,9 +171,6 @@ box-shadow:0 16px 36px rgba(255,92,138,.38);touch-action:none}
 .tap-label{font-size:clamp(20px,6vw,30px);font-weight:900}
 .action-btn{flex:none;width:100%;height:96px;min-height:80px}
 .stage-visual{font-size:clamp(52px,16vw,84px);line-height:1.15;text-align:center;min-height:1.15em}
-.balloon-wrap{height:30dvh;display:grid;place-items:center;flex:none}
-.balloon{font-size:74px;transition:transform .12s;line-height:1}
-.tile-stack{font-size:clamp(72px,24vw,120px);line-height:1.15;flex:none}
 .swipe-btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;flex:1;min-height:180px}
 .swipe-btn{border:0;border-radius:26px;background:var(--card);color:var(--card-ink);font-size:clamp(24px,7vw,36px);font-weight:900;cursor:pointer;box-shadow:var(--shadow);min-height:64px}
 .swipe-btn.next{outline:5px solid var(--accent)}
@@ -190,9 +187,6 @@ box-shadow:0 16px 36px rgba(255,92,138,.38);touch-action:none}
 .hammer-zone{position:absolute;inset:0;border-radius:50%;
 background:conic-gradient(from -18deg,rgba(47,191,143,.75) 0deg 36deg,transparent 36deg 360deg)}
 .hammer-needle{position:absolute;left:50%;top:50%;font-size:44px;line-height:1;transform-origin:0 0;margin:-22px 0 0 -22px}
-.shoot-range{position:relative;width:100%;height:150px;background:rgba(255,248,231,.1);border:2px solid var(--line);border-radius:22px;flex:none;overflow:hidden}
-.shoot-center{position:absolute;left:50%;top:0;bottom:0;width:44px;transform:translateX(-50%);background:rgba(47,191,143,.4)}
-.shoot-target{position:absolute;top:50%;font-size:64px;transform:translate(-50%,-50%);line-height:1}
 .timer-big{font-size:clamp(64px,22vw,110px);font-weight:900;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
 .jump-scene{position:relative;width:min(420px,100%);height:34dvh;background:rgba(255,248,231,.1);border:2px solid var(--line);border-radius:22px;overflow:hidden;flex:none}
 .jump-target{position:absolute;left:0;right:0;height:5px;background:var(--green)}
@@ -226,6 +220,19 @@ background:conic-gradient(from -18deg,rgba(47,191,143,.75) 0deg 36deg,transparen
 .hurdle-track .runner{position:absolute;left:16%;bottom:12px;font-size:58px;line-height:1}
 .hurdle-track .hurdle{position:absolute;bottom:8px;font-size:52px;line-height:1;transform:translateX(-50%)}
 .hurdle-track .ground{position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(255,248,231,.35)}
+/* スマホ操作ゲーム */
+.wide-action{height:72px;min-height:64px}
+.pinch-area{position:relative;flex:1;width:100%;min-height:240px;background:rgba(255,248,231,.1);border:2px solid var(--line);border-radius:24px;overflow:hidden;touch-action:none}
+.pinch-target{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:4px dashed rgba(255,248,231,.9);border-radius:50%;pointer-events:none}
+.pinch-balloon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none;line-height:1}
+.pinch-slider{width:min(560px,100%);height:44px;flex:none;touch-action:auto;accent-color:var(--accent)}
+.trace-canvas{width:min(92vw,50dvh,520px);aspect-ratio:1/1;flex:none;background:rgba(255,248,231,.1);border:2px solid var(--line);border-radius:24px;touch-action:none}
+.soda-bottle{position:relative;width:min(48vw,200px);height:min(44dvh,330px);flex:none;border:4px solid rgba(255,248,231,.65);border-radius:34px 34px 42px 42px;overflow:hidden;background:rgba(255,248,231,.1);cursor:pointer;touch-action:none}
+.soda-fill{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(47,191,143,.75) 30%,rgba(58,160,255,.8));transition:height .15s}
+.soda-emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:76px;line-height:1;pointer-events:none}
+.tilt-field{position:relative;flex:1;width:100%;min-height:300px;background:rgba(255,248,231,.1);border:2px solid var(--line);border-radius:24px;overflow:hidden;touch-action:none}
+.tilt-goal{position:absolute;font-size:64px;line-height:1;transform:translate(-50%,-50%);pointer-events:none}
+.tilt-cursor{position:absolute;width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,var(--accent),var(--accent2));border:4px solid #fff;box-shadow:var(--shadow);transform:translate(-50%,-50%);pointer-events:none;z-index:2}
 /* 移動系: 正方形アリーナ＋下半分ジョイスティック */
 .arena{width:min(94vw,46dvh,560px);height:min(94vw,46dvh,560px);flex:none}
 .avatar-dot.oni{background:#c0392b!important;outline:3px solid #ffb02e}
@@ -388,6 +395,80 @@ function makeChoices(rng,answer,wrongs){
   var picked=shuffleWith(rng,uniq).slice(0,3);
   return shuffleWith(rng,[answer].concat(picked));
 }
+
+/* スマホ操作ゲームの採点（純粋関数） */
+function clampNum(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
+function pinchPoints(size,target){
+  if(!(target>0))return 0;
+  var err=Math.abs(size-target)/target;
+  return Math.max(0,Math.round(100-err*260));
+}
+function sodaPoints(energy){
+  return Math.max(0,Math.min(100,Math.round(100*(1-Math.exp(-Math.max(0,energy)/9)))));
+}
+function distToSegment(px,py,x1,y1,x2,y2){
+  var dx=x2-x1,dy=y2-y1,len2=dx*dx+dy*dy;
+  var t=len2?((px-x1)*dx+(py-y1)*dy)/len2:0;
+  t=clampNum(t,0,1);
+  return Math.hypot(px-(x1+t*dx),py-(y1+t*dy));
+}
+function traceVertices(kind){
+  var pts=[],i,ang,r;
+  if(kind==="triangle"){
+    for(i=0;i<3;i++){ang=-Math.PI/2+i*2*Math.PI/3;pts.push({x:.5+Math.cos(ang)*.38,y:.5+Math.sin(ang)*.38});}
+  }else if(kind==="star"){
+    for(i=0;i<10;i++){ang=-Math.PI/2+i*Math.PI/5;r=i%2===0?.38:.17;
+      pts.push({x:.5+Math.cos(ang)*r,y:.5+Math.sin(ang)*r});}
+  }
+  return pts;
+}
+function traceGuideSamples(kind){
+  var samples=[],i;
+  if(kind==="circle"){
+    for(i=0;i<36;i++){var a=i/36*2*Math.PI;samples.push({x:.5+Math.cos(a)*.36,y:.5+Math.sin(a)*.36});}
+    return samples;
+  }
+  var v=traceVertices(kind),segs=[],total=0;
+  for(i=0;i<v.length;i++){
+    var a=v[i],b=v[(i+1)%v.length],len=Math.hypot(b.x-a.x,b.y-a.y);
+    segs.push({a:a,b:b,len:len,start:total});total+=len;
+  }
+  for(i=0;i<36;i++){
+    var d=i/36*total,seg=segs[segs.length-1];
+    for(var j=0;j<segs.length;j++){if(d<=segs[j].start+segs[j].len){seg=segs[j];break;}}
+    var t=seg.len?(d-seg.start)/seg.len:0;
+    samples.push({x:seg.a.x+(seg.b.x-seg.a.x)*t,y:seg.a.y+(seg.b.y-seg.a.y)*t});
+  }
+  return samples;
+}
+function traceDistance(kind,p){
+  if(kind==="circle")return Math.abs(Math.hypot(p.x-.5,p.y-.5)-.36);
+  var v=traceVertices(kind),best=1e9;
+  for(var i=0;i<v.length;i++){
+    var a=v[i],b=v[(i+1)%v.length];
+    best=Math.min(best,distToSegment(p.x,p.y,a.x,a.y,b.x,b.y));
+  }
+  return best;
+}
+function tracePoints(kind,pts,elapsed,limit){
+  if(!pts||pts.length<2)return{points:0,coverage:0,deviation:0};
+  var step=Math.max(1,Math.ceil(pts.length/400)),sampled=[],i;
+  for(i=0;i<pts.length;i+=step)sampled.push(pts[i]);
+  var guide=traceGuideSamples(kind),covered=0;
+  guide.forEach(function(g){
+    for(var j=0;j<sampled.length;j++){
+      if(Math.hypot(sampled[j].x-g.x,sampled[j].y-g.y)<=.09){covered++;break;}
+    }
+  });
+  var coverage=covered/guide.length,devSum=0;
+  sampled.forEach(function(p){devSum+=Math.min(.18,traceDistance(kind,p));});
+  var deviation=devSum/sampled.length;
+  var accuracy=clampNum(1-deviation/.14,0,1);
+  var speedBonus=coverage>.7?12*coverage*clampNum(1-elapsed/limit,0,1):0;
+  var points=Math.round(Math.min(100,88*coverage*(.35+.65*accuracy)+speedBonus));
+  return{points:points,coverage:coverage,deviation:deviation};
+}
+function tiltHit(cx,cy,tx,ty,r){return Math.hypot(cx-tx,cy-ty)<=r;}
 var PREF_QUIZ=[
 ["北海道の県庁所在地は？","札幌市",["函館市","旭川市","釧路市"]],
 ["青森県の特産品で有名な果物は？","りんご",["みかん","ぶどう","もも"]],
@@ -457,11 +538,9 @@ var ODD_QUIZ=[
 [["ギター","ドラム","フルート","楽譜"],"楽譜"],
 [["山","谷","丘","地図"],"地図"]
 ];
-var CATEGORIES=["すべて","連打・スピード","反射・タイミング","頭脳・記憶","運・読み合い","タップ・アクション","移動"];
+var CATEGORIES=["すべて","連打・スピード","反射・タイミング","頭脳・記憶","運・読み合い","タップ・アクション","スマホ操作","移動"];
 var GAMES=[
 {key:"tap-race",name:"連打レース",cat:"連打・スピード",icon:"👆",color:"#ffe3ec",time:10,cpu:[38,72],desc:"10秒で何回タップできる？",how:"大きなボタンを10秒間ひたすら連打！タップ数がスコアです。"},
-{key:"balloon",name:"風船ふくらませ",cat:"連打・スピード",icon:"🎈",color:"#ffe9d6",time:12,cpu:[40,80],desc:"タップで風船を大きく",how:"タップするたび風船がふくらみます。大きくした分がスコア。連打しよう！"},
-{key:"tiles",name:"瓦割り",cat:"連打・スピード",icon:"🥋",color:"#e6e0ff",time:15,cpu:[6,14],desc:"タップで瓦を割りまくれ",how:"瓦を連打！5回叩くと1枚割れます。割った枚数がスコアです。"},
 {key:"swipe-dash",name:"スワイプダッシュ",cat:"連打・スピード",icon:"🏃",color:"#d9f4e8",time:12,cpu:[30,60],desc:"上下交互にスワイプ",how:"上・下・上・下と交互にスワイプ（ボタンでもOK）。交互にできた回数がスコア。"},
 {key:"arrow-swipe",name:"矢印スワイプ",cat:"連打・スピード",icon:"➡️",color:"#dbeafe",time:20,cpu:[90,190],desc:"矢印の方向へ素早く",how:"表示された矢印の方向へスワイプ、または方向ボタンをタップ。正解+10点です。"},
 {key:"early-press",name:"早押しダッシュ",cat:"反射・タイミング",icon:"⚡",color:"#fff3c4",time:30,cpu:[700,1500],desc:"合図で素早くタップ",how:"「GO!」が出たら即タップ。早いほど高得点。フライングは-100点！全5回。"},
@@ -470,7 +549,6 @@ var GAMES=[
 {key:"gauge-stop",name:"ゲージストップ",cat:"反射・タイミング",icon:"🎯",color:"#ffe3ec",time:25,cpu:[220,430],desc:"中央ゾーンで止めろ",how:"動くマーカーを中央の緑ゾーンで止めよう。中心に近いほど高得点×5回。"},
 {key:"golf",name:"ゴルフパット",cat:"反射・タイミング",icon:"⛳",color:"#d9f4e8",time:25,cpu:[150,280],desc:"パワーを目標距離に合わせる",how:"パワーゲージを目標の距離ぴったりで止めよう。近いほど高得点×3回。"},
 {key:"hammer",name:"ハンマー投げ",cat:"反射・タイミング",icon:"🔄",color:"#e6e0ff",time:25,cpu:[150,280],desc:"回転する角度を止めろ",how:"回転する針を目標ゾーンで止めよう。中心に近いほど高得点×3回。"},
-{key:"shooting",name:"射的タイミング",cat:"反射・タイミング",icon:"🎪",color:"#ffe9d6",time:25,cpu:[220,430],desc:"動く的を撃て",how:"左右に動く的が中央に来た瞬間に撃とう。中心ほど高得点×5回。"},
 {key:"perfect5",name:"ぴったり5秒",cat:"反射・タイミング",icon:"⏱️",color:"#dbeafe",time:25,cpu:[120,260],desc:"5.00秒で止められるか",how:"スタートしたらタイマーが消えます。5.00秒ぴったりで止めよう×2回。誤差が小さいほど高得点。"},
 {key:"spring-jump",name:"バネためジャンプ",cat:"反射・タイミング",icon:"🐸",color:"#d9f4e8",time:25,cpu:[150,280],desc:"長押しで高さを合わせる",how:"ボタンを長押しでためて離すとジャンプ。目標の高さに近いほど高得点×3回。"},
 {key:"rhythm",name:"リズムタップ",cat:"反射・タイミング",icon:"🎵",color:"#ffe3ec",time:25,cpu:[180,380],desc:"ノーツをラインでタップ",how:"音符は全24個。判定ラインに重なった瞬間にタップ！ぴったりで高得点。"},
@@ -479,7 +557,6 @@ var GAMES=[
 {key:"prefecture",name:"都道府県クイズ",cat:"頭脳・記憶",icon:"🗾",color:"#d6f0ff",time:30,cpu:[50,120],desc:"県庁所在地・特産クイズ",how:"都道府県クイズに4択で答えよう。正解+10点、速さボーナスあり。"},
 {key:"odd-one",name:"仲間外れクイズ",cat:"頭脳・記憶",icon:"🔍",color:"#e6e0ff",time:30,cpu:[50,120],desc:"仲間外れはどれ？",how:"4つのうち仲間外れを1つ選ぼう。正解+10点、速さボーナスあり。"},
 {key:"color-memory",name:"色順メモリー",cat:"頭脳・記憶",icon:"🧠",color:"#ffe9d6",time:40,cpu:[30,90],desc:"光る順番を覚えて再現",how:"光った色の順番を覚えて、同じ順にタップ。だんだん長くなります。"},
-{key:"animal-memory",name:"動物メモリー",cat:"頭脳・記憶",icon:"🐶",color:"#d9f4e8",time:40,cpu:[30,90],desc:"動物の順番を覚えて再現",how:"光った動物の順番を覚えて、同じ順にタップ。だんだん長くなります。"},
 {key:"number-touch",name:"数字タッチ",cat:"頭脳・記憶",icon:"🔢",color:"#dbeafe",time:30,cpu:[90,190],desc:"1から20を順にタップ",how:"1から20まで順番にタップ。進んだ数×10点、全部終われば残り時間ボーナス。"},
 {key:"treasure",name:"宝箱えらび",cat:"運・読み合い",icon:"💎",color:"#fff3c4",time:20,cpu:[-20,220],desc:"当たり・はずれ・爆弾",how:"3つの宝箱から1つ選ぼう。当たり+100、はずれ+20、爆弾-50。全3回。"},
 {key:"dice",name:"サイコロバトル",cat:"運・読み合い",icon:"🎲",color:"#ffe3ec",time:25,cpu:[8,16],desc:"3回振って合計勝負",how:"サイコロを3回振って合計がスコア。最後に1回だけ振り直しも選べます。"},
@@ -488,7 +565,11 @@ var GAMES=[
 {key:"star-tap",name:"星あつめタップ",cat:"タップ・アクション",icon:"⭐",color:"#fff3c4",time:20,cpu:[90,200],desc:"動く星をタップ、爆弾回避",how:"出現は全28個（星21個・爆弾7個）。星+10点、爆弾をタップすると-20点。"},
 {key:"hurdle",name:"ハードル走",cat:"タップ・アクション",icon:"🏅",color:"#d9f4e8",time:25,cpu:[60,140],desc:"タップでジャンプ",how:"ハードルは全15個。来たらタップでジャンプ！越えたら+10点。"},
 {key:"coin-collect",name:"コインあつめ",cat:"移動",icon:"🪙",color:"#fff3c4",time:30,cpu:[0,0],desc:"移動してコインを集める",how:"十字キー・ドラッグ・矢印キーで移動してコインを集めよう。みんなの位置が見えます。"},
-{key:"tag",name:"鬼ごっこタグ",cat:"移動",icon:"👹",color:"#ffe3ec",time:30,cpu:[0,0],desc:"鬼から逃げ切れ",how:"鬼に触れると鬼が交代。鬼でない時間がスコアです。みんなの位置が見えます。"}
+{key:"tag",name:"鬼ごっこタグ",cat:"移動",icon:"👹",color:"#ffe3ec",time:30,cpu:[0,0],desc:"鬼から逃げ切れ",how:"鬼に触れると鬼が交代。鬼でない時間がスコアです。みんなの位置が見えます。"},
+{key:"pinch-fit",name:"ピンチぴったり",cat:"スマホ操作",icon:"🎈",color:"#ffe9d6",time:32,cpu:[220,420],desc:"2本指で大きさを合わせる",how:"2本指を広げたり閉じたりして、風船を点線の輪郭ぴったりに合わせよう×5回。ドラッグやスライダーでも調整できます。"},
+{key:"trace-shape",name:"なぞり正確さ",cat:"スマホ操作",icon:"✏️",color:"#dbeafe",time:35,cpu:[150,260],desc:"○△☆を指でなぞる",how:"○・△・☆のガイドを指でなぞろう×3図形。正確さが大事で、速さは少しボーナス。マウスでも遊べます。"},
+{key:"shake-soda",name:"フリフリ炭酸",cat:"スマホ操作",icon:"🥤",color:"#d6f0ff",time:10,cpu:[55,92],sensor:"motion",desc:"振って泡を溜める",how:"10秒間スマホを振って炭酸の泡を溜めよう。振りすぎても増えないので落とさないように！OKを押すとセンサー許可が出ます。使えないときは瓶をタップ。"},
+{key:"tilt-target",name:"かたむけ的あて",cat:"スマホ操作",icon:"🎯",color:"#e6e0ff",time:30,cpu:[70,140],sensor:"orientation",desc:"傾けて的を狙う",how:"スマホを傾けてカーソルを動かし、的を全15個当てよう。全部当てたら残り時間ボーナス。OKを押すとセンサー許可が出ます。ドラッグでも動かせます。"}
 ];
 function gameByKeyPure(key){for(var i=0;i<GAMES.length;i++)if(GAMES[i].key===key)return GAMES[i];return null;}
 /*PURE_END*/
@@ -721,10 +802,38 @@ function updateReadyUi(){
 function pressReady(){
   if(!cur||cur.phase!=="intro")return;
   var btn=$("readyBtn");
-  if(btn){btn.disabled=true;btn.textContent="OK済み ✓ みんなを待っています";}
-  cur.readyIds[myId]=true;updateReadyUi();
-  if(role==="guest")sendToHost("ready",{session:cur.session});
-  else markReady(myId);
+  if(btn&&btn.disabled)return;
+  var g=gameByKeyPure(cur.key);
+  function proceed(){
+    if(!cur||cur.phase!=="intro")return;
+    if(btn){btn.disabled=true;btn.textContent="OK済み ✓ みんなを待っています";}
+    cur.readyIds[myId]=true;updateReadyUi();
+    if(role==="guest")sendToHost("ready",{session:cur.session});
+    else markReady(myId);
+  }
+  /* センサー系ゲームはOKタップを起点に許可を求める（iPhone用）。
+     許可されなくてもreadyは進め、タップ／ドラッグのフォールバックで遊べる。
+     表示専用ホストは参加者でないためこの画面自体が出ず、許可も求めない。 */
+  var sensor=g&&g.sensor;
+  var ctor=sensor==="motion"?window.DeviceMotionEvent
+    :sensor==="orientation"?window.DeviceOrientationEvent:null;
+  if(sensor&&ctor&&typeof ctor.requestPermission==="function"){
+    if(btn){btn.disabled=true;btn.textContent="センサー許可を確認中…";}
+    var p=null;
+    try{p=ctor.requestPermission();}catch(e){p=null;}
+    if(p&&typeof p.then==="function"){
+      p.then(function(res){
+        if(res!=="granted")toast("センサーが許可されなかったので、タップ／ドラッグ操作で遊べます");
+        proceed();
+      },function(){
+        toast("センサー許可を確認できませんでした。タップ／ドラッグ操作で遊べます");
+        proceed();
+      });
+      return;
+    }
+    if(btn)btn.disabled=false;
+  }
+  proceed();
 }
 function markReady(id){
   if(!isHostLogic()||!cur||cur.phase!=="intro")return;
@@ -1659,34 +1768,6 @@ ENGINES["tap-race"]=function(ctx){
     area.querySelector(".tap-emoji").style.transform="scale("+(1+Math.min(.5,n/120))+")";});
   ctx.timeout(function(){ctx.finish(n);},ctx.g.time*1000);
 };
-ENGINES["balloon"]=function(ctx){
-  var info=infoEl("風船をふくらませよう！");
-  var wrap=el('<div class="balloon-wrap"><div class="balloon">🎈</div></div>');
-  var area=tapArea("💨","タップで空気を入れる");
-  ctx.stage.appendChild(info);ctx.stage.appendChild(wrap);ctx.stage.appendChild(area);
-  var n=0,balloon=wrap.querySelector(".balloon");
-  press(area,function(){n++;ctx.setScore(n);
-    var s=Math.min(2.6,.5+n*.028);
-    balloon.style.transform="scale("+s+")";
-    info.textContent="大きさ "+n+(n>60?"　すごい！":"");});
-  ctx.timeout(function(){ctx.finish(n);},ctx.g.time*1000);
-};
-ENGINES["tiles"]=function(ctx){
-  var info=infoEl("瓦を連打！5回で1枚割れる");
-  var visual=el('<div class="tile-stack">🧱</div>');
-  var area=tapArea("🥋","叩く！");
-  ctx.stage.appendChild(info);ctx.stage.appendChild(visual);ctx.stage.appendChild(area);
-  var hits=0,broken=0;
-  press(area,function(){
-    hits++;
-    var crack=hits%5;
-    visual.textContent=crack===0?"💥":crack<3?"🧱":"🪨";
-    visual.style.transform="translateX("+(crack%2?4:-4)+"px) rotate("+(crack%2?2:-2)+"deg)";
-    if(crack===0){broken++;ctx.setScore(broken);info.textContent=broken+"枚割った！";}
-    else info.textContent=broken+"枚　あと"+(5-crack)+"回で割れる";
-  });
-  ctx.timeout(function(){ctx.finish(broken);},ctx.g.time*1000);
-};
 ENGINES["swipe-dash"]=function(ctx){
   var info=infoEl("上・下・上・下と交互に！");
   var runner=el('<div class="stage-visual">🏃</div>');
@@ -1821,41 +1902,6 @@ ENGINES["hammer"]=function(ctx){
     ctx.addScore(pts);
     sub.textContent="ずれ "+Math.round(diff)+"°　+"+pts+"点";
     round++;ctx.timeout(startRound,1000);
-  });
-  startRound();
-  ctx.timeout(function(){ctx.finish();},ctx.g.time*1000);
-};
-ENGINES["shooting"]=function(ctx){
-  var info=infoEl("");var sub=subEl("的が中央に来たら撃て！");
-  var range=el('<div class="shoot-range"><div class="shoot-center"></div><div class="shoot-target">🎯</div></div>');
-  var btn=bigTap("撃つ！");btn.classList.add("action-btn");
-  ctx.stage.appendChild(info);ctx.stage.appendChild(range);ctx.stage.appendChild(btn);ctx.stage.appendChild(sub);
-  var target=range.querySelector(".shoot-target");
-  var round=0,pos=0,running=true,roundStartAt=0;
-  function startRound(){
-    if(round>=5){ctx.finish();return;}
-    pos=0;running=true;roundStartAt=Date.now();
-    info.textContent="第"+(round+1)+"回 / 5回";
-    target.textContent="🎯";
-  }
-  function currentPos(){
-    var dist=(Date.now()-roundStartAt)/1000*106.25;
-    var m=dist%200;return m<=100?m:200-m;
-  }
-  ctx.interval(function(){
-    if(!running||ctx.done)return;
-    pos=currentPos();
-    target.style.left=pos+"%";
-  },16);
-  press(btn,function(){
-    if(!running||ctx.done)return;
-    running=false;pos=currentPos();
-    var err=Math.abs(pos-50);
-    var pts=Math.max(0,Math.round(100-err*2.2));
-    ctx.addScore(pts);
-    target.textContent=err<5?"💥":"🎯";
-    sub.textContent=(err<5?"ど真ん中！":"ずれ "+Math.round(err))+" +"+pts+"点";
-    round++;ctx.timeout(startRound,900);
   });
   startRound();
   ctx.timeout(function(){ctx.finish();},ctx.g.time*1000);
@@ -2025,12 +2071,6 @@ ENGINES["color-memory"]=function(ctx){
     {html:"🔴",bg:"#fdecea"},{html:"🔵",bg:"#e8f2fd"},
     {html:"🟡",bg:"#fff8db"},{html:"🟢",bg:"#e6f7ee"}
   ],2);
-};
-ENGINES["animal-memory"]=function(ctx){
-  memoryEngine(ctx,[
-    {html:"🐶",bg:"#fff3e0"},{html:"🐱",bg:"#ffe3ec"},{html:"🐰",bg:"#f3e8ff"},
-    {html:"🐸",bg:"#e6f7ee"},{html:"🐼",bg:"#eef2f7"},{html:"🦊",bg:"#ffe9d6"}
-  ],3);
 };
 ENGINES["number-touch"]=function(ctx){
   var info=infoEl("1から順にタップ！");
@@ -2432,6 +2472,349 @@ ENGINES["tag"]=function(ctx){
       info.textContent=w.oniId===myId?"あなたが鬼！誰かにタッチしよう👹":"鬼から逃げよう！鬼でない時間がスコア";
     }});
 };
+ENGINES["pinch-fit"]=function(ctx){
+  var ROUNDS=5,ROUND_MS=5000;
+  var info=infoEl("");
+  var area=el('<div class="pinch-area"><div class="pinch-target"></div><div class="pinch-balloon">🎈</div></div>');
+  var slider=el('<input class="pinch-slider" type="range" min="22" max="100" value="50" aria-label="風船の大きさ">');
+  var btn=bigTap("決定！");btn.classList.add("action-btn","wide-action");
+  var sub=subEl("2本指ピンチ／ドラッグ／スライダーで調整");
+  ctx.stage.appendChild(info);ctx.stage.appendChild(area);ctx.stage.appendChild(slider);
+  ctx.stage.appendChild(btn);ctx.stage.appendChild(sub);
+  var targetEl=area.querySelector(".pinch-target"),balloonEl=area.querySelector(".pinch-balloon");
+  var round=0,target=.6,size=.4,state="wait",token=0,roundEndAt=0;
+  var pointers={},pinchStart=null,dragStart=null;
+  function basePx(){return Math.min(area.clientWidth||320,area.clientHeight||320)*.94;}
+  function render(){
+    var b=basePx();
+    targetEl.style.width=targetEl.style.height=(target*b)+"px";
+    balloonEl.style.width=balloonEl.style.height=(size*b)+"px";
+    balloonEl.style.fontSize=(size*b*.62)+"px";
+    slider.value=Math.round(size*100);
+  }
+  function setSize(v){size=clampNum(v,.22,1);render();}
+  function startRound(){
+    if(ctx.done)return;
+    if(round>=ROUNDS){ctx.finish();return;}
+    state="play";token++;
+    var tk=token;
+    target=.38+ctx.rng()*.52;
+    var dir=ctx.rng()<.5?-1:1;
+    var start=target+dir*(.2+ctx.rng()*.14);
+    if(start<.24||start>.98)start=target-dir*(.2+ctx.rng()*.1);
+    size=clampNum(start,.24,.98);
+    pointers={};pinchStart=null;dragStart=null;
+    info.textContent="第"+(round+1)+"回 / "+ROUNDS+"回　点線にぴったり合わせよう";
+    roundEndAt=Date.now()+ROUND_MS;
+    render();
+    ctx.timeout(function(){if(state==="play"&&tk===token)judge();},ROUND_MS);
+  }
+  function judge(){
+    if(state!=="play"||ctx.done)return;
+    state="wait";token++;
+    var pts=pinchPoints(size,target);
+    ctx.addScore(pts);
+    var errPct=Math.round(Math.abs(size-target)/target*100);
+    sub.textContent=(errPct<=3?"ぴったり！":errPct<=10?"いいね！":"誤差 "+errPct+"%")+" +"+pts+"点";
+    round++;
+    ctx.timeout(startRound,1000);
+  }
+  ctx.interval(function(){
+    if(state!=="play"||ctx.done)return;
+    var remain=Math.max(0,(roundEndAt-Date.now())/1000);
+    sub.textContent="残り "+remain.toFixed(1)+"秒　2本指ピンチ／ドラッグ／スライダーで調整";
+  },100);
+  function pointerList(){
+    return Object.keys(pointers).map(function(k){return pointers[k];});
+  }
+  ctx.on(area,"pointerdown",function(ev){
+    ev.preventDefault();
+    if(state!=="play")return;
+    try{area.setPointerCapture(ev.pointerId);}catch(e){}
+    pointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};
+    var list=pointerList();
+    if(list.length===2){
+      pinchStart={dist:Math.max(20,Math.hypot(list[0].x-list[1].x,list[0].y-list[1].y)),size:size};
+      dragStart=null;
+    }else if(list.length===1){
+      dragStart={x:ev.clientX,size:size};
+    }
+  });
+  ctx.on(area,"pointermove",function(ev){
+    if(!pointers[ev.pointerId]||state!=="play")return;
+    pointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};
+    var list=pointerList();
+    if(list.length>=2&&pinchStart){
+      var dist=Math.hypot(list[0].x-list[1].x,list[0].y-list[1].y);
+      setSize(pinchStart.size*dist/pinchStart.dist);
+    }else if(dragStart){
+      setSize(dragStart.size+(ev.clientX-dragStart.x)/Math.max(200,area.clientWidth)*.9);
+    }
+  });
+  function pointerEnd(ev){
+    delete pointers[ev.pointerId];
+    var list=pointerList();
+    pinchStart=null;
+    dragStart=list.length===1?{x:list[0].x,size:size}:null;
+  }
+  ctx.on(area,"pointerup",pointerEnd);
+  ctx.on(area,"pointercancel",pointerEnd);
+  ctx.on(slider,"input",function(){if(state==="play")setSize(Number(slider.value)/100);});
+  ctx.on(btn,"pointerdown",function(ev){ev.preventDefault();judge();});
+  startRound();
+  ctx.timeout(function(){ctx.finish();},ctx.g.time*1000);
+};
+ENGINES["trace-shape"]=function(ctx){
+  var LIMIT=10;
+  var names={circle:"○ まる",triangle:"△ さんかく",star:"☆ ほし"};
+  var order=shuffleWith(ctx.rng,["circle","triangle","star"]);
+  var info=infoEl("");
+  var canvas=el('<canvas class="trace-canvas" width="600" height="600"></canvas>');
+  var btn=bigTap("完了！");btn.classList.add("action-btn","wide-action");
+  var sub=subEl("ガイドの線を指でなぞろう");
+  ctx.stage.appendChild(info);ctx.stage.appendChild(canvas);
+  ctx.stage.appendChild(btn);ctx.stage.appendChild(sub);
+  var idx=0,kind=order[0],pts=[],drawing=false,state="wait",token=0,startAt=0;
+  function draw(){
+    var c=canvas.getContext("2d"),S=600;
+    c.clearRect(0,0,S,S);
+    c.beginPath();
+    if(kind==="circle"){
+      c.arc(S/2,S/2,.36*S,0,2*Math.PI);
+    }else{
+      var v=traceVertices(kind);
+      v.forEach(function(p,i){if(i===0)c.moveTo(p.x*S,p.y*S);else c.lineTo(p.x*S,p.y*S);});
+      c.closePath();
+    }
+    c.setLineDash([14,10]);
+    c.strokeStyle="rgba(255,248,231,.85)";c.lineWidth=7;c.stroke();
+    c.setLineDash([]);
+    var sp=traceGuideSamples(kind)[0];
+    c.beginPath();c.arc(sp.x*S,sp.y*S,13,0,2*Math.PI);
+    c.fillStyle="#2fbf8f";c.fill();
+    if(pts.length>1){
+      c.beginPath();
+      pts.forEach(function(p,i){if(i===0)c.moveTo(p.x*S,p.y*S);else c.lineTo(p.x*S,p.y*S);});
+      c.strokeStyle="#ff5c8a";c.lineWidth=10;c.lineCap="round";c.lineJoin="round";c.stroke();
+    }
+  }
+  function posOf(ev){
+    var r=canvas.getBoundingClientRect();
+    return{x:clampNum((ev.clientX-r.left)/r.width,0,1),
+           y:clampNum((ev.clientY-r.top)/r.height,0,1)};
+  }
+  function addPoint(p){
+    var last=pts[pts.length-1];
+    if(last&&Math.hypot(p.x-last.x,p.y-last.y)<.004)return;
+    pts.push(p);draw();
+  }
+  ctx.on(canvas,"pointerdown",function(ev){
+    ev.preventDefault();
+    if(state!=="play")return;
+    try{canvas.setPointerCapture(ev.pointerId);}catch(e){}
+    drawing=true;addPoint(posOf(ev));
+  });
+  ctx.on(canvas,"pointermove",function(ev){
+    if(!drawing||state!=="play")return;
+    addPoint(posOf(ev));
+  });
+  function stopDraw(){drawing=false;}
+  ctx.on(canvas,"pointerup",stopDraw);
+  ctx.on(canvas,"pointercancel",stopDraw);
+  function startShape(){
+    if(ctx.done)return;
+    if(idx>=order.length){ctx.finish();return;}
+    kind=order[idx];pts=[];drawing=false;state="play";token++;
+    var tk=token;
+    startAt=Date.now();
+    info.textContent="第"+(idx+1)+"回 / 3回　"+names[kind]+" をなぞろう";
+    sub.textContent="緑の点からガイドをなぞって「完了」";
+    draw();
+    ctx.timeout(function(){if(state==="play"&&tk===token)judge();},LIMIT*1000);
+  }
+  function judge(){
+    if(state!=="play"||ctx.done)return;
+    state="wait";token++;drawing=false;
+    var elapsed=(Date.now()-startAt)/1000;
+    var res=tracePoints(kind,pts,elapsed,LIMIT);
+    ctx.addScore(res.points);
+    sub.textContent="カバー率 "+Math.round(res.coverage*100)+"%　+"+res.points+"点";
+    idx++;
+    ctx.timeout(startShape,1100);
+  }
+  ctx.interval(function(){
+    if(state!=="play"||ctx.done)return;
+    var remain=Math.max(0,LIMIT-(Date.now()-startAt)/1000);
+    sub.textContent="残り "+Math.ceil(remain)+"秒　なぞれたら「完了」";
+  },150);
+  ctx.on(btn,"pointerdown",function(ev){ev.preventDefault();judge();});
+  startShape();
+  ctx.timeout(function(){ctx.finish();},ctx.g.time*1000);
+};
+ENGINES["shake-soda"]=function(ctx){
+  var PLAY_MS=10000;
+  var info=infoEl("泡 0%");
+  var bottle=el('<div class="soda-bottle"><div class="soda-fill"></div><div class="soda-emoji">🥤</div></div>');
+  var sub=subEl("スマホを振ろう！落とさないように（瓶タップでもOK）");
+  ctx.stage.appendChild(info);ctx.stage.appendChild(bottle);ctx.stage.appendChild(sub);
+  var fill=bottle.querySelector(".soda-fill"),emoji=bottle.querySelector(".soda-emoji");
+  var energy=0,prevMag=null,lastPeakAt=0,gotSensor=false,startAt=Date.now();
+  function render(){
+    var pts=sodaPoints(energy);
+    fill.style.height=pts+"%";
+    info.textContent="泡 "+pts+"%";
+    emoji.textContent=pts>85?"🍾":pts>50?"🫧":"🥤";
+    ctx.setScore(pts);
+  }
+  ctx.on(bottle,"pointerdown",function(ev){
+    ev.preventDefault();
+    if(ctx.done)return;
+    energy+=.16;
+    bottle.style.transform="scale(.97) rotate(-2deg)";
+    ctx.timeout(function(){bottle.style.transform="";},90);
+    render();
+  });
+  ctx.on(window,"devicemotion",function(ev){
+    if(ctx.done)return;
+    var acc=(ev.acceleration&&ev.acceleration.x!=null)?ev.acceleration:ev.accelerationIncludingGravity;
+    if(!acc||acc.x==null)return;
+    gotSensor=true;
+    var mag=Math.hypot(acc.x||0,acc.y||0,acc.z||0);
+    if(prevMag!=null){
+      var delta=Math.abs(mag-prevMag),now=Date.now();
+      /* ピーク検出: 変化が大きく、前回から120ms以上空いたときだけ加算。
+         1回の寄与に上限を付け、得点は逓減カーブで100点が上限（振りすぎても増えない）。 */
+      if(delta>5&&now-lastPeakAt>=120){
+        lastPeakAt=now;
+        energy+=Math.min(1,.3+delta/28);
+        render();
+      }
+    }
+    prevMag=mag;
+  });
+  ctx.interval(function(){
+    if(ctx.done)return;
+    var remain=Math.max(0,PLAY_MS-(Date.now()-startAt))/1000;
+    sub.textContent="残り "+Math.ceil(remain)+"秒　"+(gotSensor
+      ?"振りすぎ注意、落とさないで！"
+      :(Date.now()-startAt>2600?"センサーが使えないみたい。瓶をタップして溜めよう！":"スマホを振ろう！（瓶タップでもOK）"));
+  },150);
+  render();
+  ctx.timeout(function(){ctx.finish(sodaPoints(energy));},PLAY_MS);
+};
+ENGINES["tilt-target"]=function(ctx){
+  var TOTAL=15,PLAY_MS=30000;
+  var info=infoEl("");
+  var field=el('<div class="tilt-field"><div class="tilt-goal">🎯</div><div class="tilt-cursor"></div></div>');
+  var sub=subEl("楽な持ち方で待ってね（校正中）ドラッグでもOK");
+  ctx.stage.appendChild(info);ctx.stage.appendChild(field);ctx.stage.appendChild(sub);
+  var goal=field.querySelector(".tilt-goal"),cursorEl=field.querySelector(".tilt-cursor");
+  /* 的の位置は全15個固定・全員同じ順序（連続する的は離す） */
+  var targets=[],prev={x:.5,y:.5};
+  while(targets.length<TOTAL){
+    var cand=null;
+    for(var tries=0;tries<24;tries++){
+      cand={x:.12+ctx.rng()*.76,y:.12+ctx.rng()*.76};
+      if(Math.hypot(cand.x-prev.x,cand.y-prev.y)>=.26)break;
+    }
+    targets.push(cand);prev=cand;
+  }
+  var idx=0,cursor={x:.5,y:.5},desired={x:.5,y:.5};
+  var neutral=null,samples=[],gotSensor=false,manual=false,dragging=false;
+  var startAt=Date.now(),finished=false,lastTick=Date.now();
+  function place(){
+    goal.style.left=targets[idx].x*100+"%";
+    goal.style.top=targets[idx].y*100+"%";
+    info.textContent="的 "+(idx+1)+" / "+TOTAL+"　当てた数 "+idx;
+  }
+  function renderCursor(){
+    cursorEl.style.left=cursor.x*100+"%";
+    cursorEl.style.top=cursor.y*100+"%";
+  }
+  function checkHit(){
+    if(finished||idx>=TOTAL)return;
+    var w=field.clientWidth||360,h=field.clientHeight||420,t=targets[idx];
+    if(!tiltHit(cursor.x*w,cursor.y*h,t.x*w,t.y*h,44))return;
+    idx++;ctx.addScore(10);
+    if(idx>=TOTAL){
+      finished=true;
+      var remain=Math.max(0,(PLAY_MS-(Date.now()-startAt))/1000);
+      var bonus=Math.round(remain*2);
+      if(bonus>0)ctx.addScore(bonus);
+      info.textContent="全部当てた！🎉";
+      sub.textContent="残り時間ボーナス +"+bonus+"点";
+      goal.style.display="none";
+      ctx.timeout(function(){ctx.finish();},700);
+    }else{
+      place();
+    }
+  }
+  ctx.on(window,"deviceorientation",function(ev){
+    if(ctx.done||ev.beta==null||ev.gamma==null)return;
+    gotSensor=true;
+    if(manual)return;
+    if(!neutral){
+      /* 最初の安定した読み取り（5サンプル平均）をニュートラルに校正 */
+      samples.push({beta:ev.beta,gamma:ev.gamma});
+      if(samples.length>=5){
+        var sb=0,sg=0;
+        samples.forEach(function(x){sb+=x.beta;sg+=x.gamma;});
+        neutral={beta:sb/samples.length,gamma:sg/samples.length};
+      }
+      return;
+    }
+    var dx=ev.gamma-neutral.gamma,dy=ev.beta-neutral.beta;
+    var angle=(window.screen&&screen.orientation&&screen.orientation.angle)||window.orientation||0;
+    if(angle===90){var tmp=dx;dx=dy;dy=-tmp;}
+    else if(angle===-90||angle===270){var tmp2=dx;dx=-dy;dy=tmp2;}
+    else if(angle===180){dx=-dx;dy=-dy;}
+    desired.x=clampNum(.5+clampNum(dx,-28,28)/28*.48,.03,.97);
+    desired.y=clampNum(.5+clampNum(dy,-28,28)/28*.48,.03,.97);
+  });
+  function fieldPos(ev){
+    var r=field.getBoundingClientRect();
+    return{x:clampNum((ev.clientX-r.left)/r.width,.03,.97),
+           y:clampNum((ev.clientY-r.top)/r.height,.03,.97)};
+  }
+  ctx.on(field,"pointerdown",function(ev){
+    ev.preventDefault();
+    if(finished)return;
+    try{field.setPointerCapture(ev.pointerId);}catch(e){}
+    manual=true;dragging=true;
+    cursor=desired=fieldPos(ev);
+    renderCursor();checkHit();
+  });
+  ctx.on(field,"pointermove",function(ev){
+    if(!dragging||finished)return;
+    cursor=desired=fieldPos(ev);
+    renderCursor();checkHit();
+  });
+  function endDrag(){dragging=false;}
+  ctx.on(field,"pointerup",endDrag);
+  ctx.on(field,"pointercancel",endDrag);
+  ctx.interval(function(){
+    var now=Date.now(),dt=(now-lastTick)/1000;
+    lastTick=now;
+    if(ctx.done||finished)return;
+    if(!manual){
+      var k=1-Math.exp(-dt*9); /* 経過時間ベースの追従（端末差なし） */
+      cursor.x+=(desired.x-cursor.x)*k;
+      cursor.y+=(desired.y-cursor.y)*k;
+      renderCursor();
+    }
+    checkHit();
+  },16);
+  ctx.interval(function(){
+    if(ctx.done||finished)return;
+    var remain=Math.max(0,(PLAY_MS-(Date.now()-startAt))/1000);
+    var hint=manual?"ドラッグで狙え！"
+      :gotSensor?(neutral?"傾けて狙え！":"校正中…楽な持ち方で待ってね")
+      :(Date.now()-startAt>2600?"傾きが使えないみたい。ドラッグで狙え！":"楽な持ち方で待ってね（校正中）");
+    sub.textContent=hint+"　残り "+Math.ceil(remain)+"秒";
+  },200);
+  place();renderCursor();
+  ctx.timeout(function(){if(!finished){finished=true;ctx.finish();}},PLAY_MS);
+};
 function startEngine(g){
   var ctx=makeCtx(g);
   var fn=ENGINES[g.key];
@@ -2488,6 +2871,7 @@ $("backBtn").addEventListener("click",function(){
 window.addEventListener("pagehide",function(){if(role==="guest")sendToHost("bye",{});});
 /* ゲーム画面でのスクロール・ズーム防止 */
 document.addEventListener("touchmove",function(ev){
+  if(ev.target&&ev.target.classList&&ev.target.classList.contains("pinch-slider"))return;
   if(!$("gameView").hidden)ev.preventDefault();
 },{passive:false});
 document.addEventListener("gesturestart",function(ev){
