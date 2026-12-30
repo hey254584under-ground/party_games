@@ -200,11 +200,11 @@ background:conic-gradient(from -18deg,rgba(47,191,143,.75) 0deg 36deg,transparen
 .rhythm-lane{position:relative;width:min(520px,100%);flex:1;min-height:200px;background:rgba(255,248,231,.1);border:2px solid var(--line);border-radius:22px;overflow:hidden}
 .rhythm-line{position:absolute;left:0;right:0;top:82%;height:6px;background:var(--accent)}
 .rhythm-note{position:absolute;font-size:46px;transform:translate(-50%,-50%);color:#fff8e7;line-height:1}
-.memory-grid{display:grid;gap:14px;width:min(460px,100%);flex:1;min-height:240px}
+.memory-grid{display:grid;gap:14px;width:min(460px,100%,calc(100dvh - 240px));flex:none;min-height:0}
 .memory-pad{border:0;border-radius:24px;font-size:clamp(48px,16vw,76px);cursor:pointer;min-height:96px;box-shadow:var(--shadow);opacity:.55;transition:opacity .12s,transform .12s}
 .memory-pad.lit{opacity:1;transform:scale(1.05);outline:5px solid #fff}
-.number-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(480px,100%);flex:1;min-height:300px}
-.number-cell{border:0;border-radius:18px;background:var(--card);color:var(--card-ink);font-size:clamp(22px,7vw,32px);font-weight:900;cursor:pointer;min-height:56px;box-shadow:var(--shadow)}
+.number-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:10px;aspect-ratio:4/5;width:min(480px,100%,calc((100dvh - 225px)*0.8));flex:none;min-height:0}
+.number-cell{border:0;border-radius:18px;background:var(--card);color:var(--card-ink);font-size:clamp(22px,7vw,32px);font-weight:900;cursor:pointer;min-height:0;min-width:0;box-shadow:var(--shadow)}
 .number-cell.done{background:var(--green);color:#fff;opacity:.55}
 .number-cell.miss{background:#e74c3c;color:#fff}
 .treasure-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(560px,100%);flex:none}
@@ -218,8 +218,8 @@ background:conic-gradient(from -18deg,rgba(47,191,143,.75) 0deg 36deg,transparen
 .janken-reveal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:44px}
 .janken-chip{background:var(--card);color:var(--card-ink);font-weight:900;border-radius:999px;padding:9px 15px;font-size:15px}
 .janken-chip.me{outline:3px solid var(--accent)}
-.grid9{flex:1;min-height:300px;width:min(480px,100%)}
-.cell{min-height:80px}
+.grid9{flex:none;min-height:0;aspect-ratio:1/1;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));width:min(480px,100%,calc(100dvh - 215px))}
+.cell{min-height:0;min-width:0}
 .star-field{position:relative;flex:1;width:100%;min-height:320px;background:rgba(255,248,231,.1);border:2px solid var(--line);border-radius:24px;overflow:hidden}
 .star-item{position:absolute;width:76px;height:76px;border:0;border-radius:50%;background:rgba(255,253,244,.92);font-size:44px;display:grid;place-items:center;cursor:pointer;transform:translate(-50%,-50%);line-height:1}
 .hurdle-track{position:relative;width:100%;height:30dvh;background:linear-gradient(180deg,rgba(58,160,255,.25),rgba(47,191,143,.25));border:2px solid var(--line);border-radius:22px;overflow:hidden;flex:none}
@@ -255,10 +255,30 @@ background:linear-gradient(145deg,var(--accent),var(--accent2));box-shadow:var(-
   .tap-emoji{font-size:52px}
   .stage-info{font-size:17px}
   .memory-pad{min-height:64px}
-  .number-grid{min-height:200px}
-  .grid9{min-height:200px}
+  .number-grid{min-height:0}
+  .grid9{min-height:0}
   .joy-zone{min-height:90px}
 }
+/* ===== PC表示専用ホスト（勝ち点ボード） ===== */
+.scoreboard{width:min(860px,100%);display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.scoreboard h2{margin:0;text-align:center;font-size:clamp(28px,5vw,44px);color:var(--ink)}
+.sb-sub{text-align:center;color:var(--muted);font-weight:900;font-size:clamp(16px,2.6vw,22px);margin:0}
+.sb-rows{display:grid;gap:10px}
+.sb-row{display:flex;align-items:center;gap:14px;background:var(--card);color:var(--card-ink);
+border-radius:18px;padding:14px 20px;font-weight:900;font-size:clamp(19px,3.4vw,30px);box-shadow:var(--shadow)}
+.sb-row .r{font-size:clamp(24px,4vw,38px);min-width:64px;text-align:center}
+.sb-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-row .sc{color:var(--card-muted);font-size:.72em;white-space:nowrap}
+.sb-row .pts{color:#14634a;white-space:nowrap}
+.sb-row.first{outline:4px solid var(--accent);background:#fff3d6}
+.sb-note{text-align:center;color:var(--muted);font-weight:800;margin:0}
+#lobbyScoreboard{margin-top:14px;background:#f6f1de;border-radius:16px;padding:14px 16px;color:var(--card-ink)}
+#lobbyScoreboard h3{margin:0 0 8px;font-size:16px}
+#lobbyScoreboard .lb-row{display:flex;gap:10px;font-weight:900;padding:4px 0;font-size:16px}
+#lobbyScoreboard .lb-row .pts{margin-left:auto;color:#14634a}
+body.display-only .result-list{width:min(760px,100%)}
+body.display-only .result-row{font-size:clamp(19px,3vw,26px);padding:16px 20px}
+body.display-only .overlay h2{font-size:clamp(32px,5vw,52px)}
 </style>
 </head>
 <body>
@@ -300,6 +320,11 @@ background:linear-gradient(145deg,var(--accent),var(--accent2));box-shadow:var(-
 <button class="switch on" id="cpuToggle" type="button" aria-label="CPU補充の切り替え"></button>
 <span>CPU補充（4人まで）</span>
 </div>
+<div class="toggle-row" id="displayRow">
+<button class="switch" id="displayToggle" type="button" aria-label="PC表示専用の切り替え"></button>
+<span>PC表示専用（ホストは参加せず勝ち点表示）</span>
+</div>
+<div id="lobbyScoreboard" hidden></div>
 <div id="lobbyRequest" hidden></div>
 <button class="btn block" id="resetTotalsBtn" type="button">累計スコアをリセット</button>
 <button class="btn block" id="leaveBtn" type="button">部屋を出る</button>
@@ -339,13 +364,13 @@ background:linear-gradient(145deg,var(--accent),var(--accent2));box-shadow:var(-
 function mulberry32(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function shuffleWith(rng,arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function pickPartyKeys(rng,keys,n){return shuffleWith(rng,keys).slice(0,Math.min(n,keys.length));}
-var RANK_POINTS=[10,7,4,2];
+var RANK_POINTS=[4,3,2,1];
 function calcRankings(players,scores){
   var rows=players.map(function(p){return{id:p.id,name:p.name,isCpu:!!p.isCpu,score:Math.round((scores[p.id]||0)*10)/10};});
   rows.sort(function(a,b){return b.score-a.score;});
   var rank=0,prev=null;
   rows.forEach(function(r,i){if(prev===null||r.score!==prev){rank=i+1;prev=r.score;}r.rank=rank;
-    r.points=rank<=RANK_POINTS.length?RANK_POINTS[rank-1]:1;});
+    r.points=rank<=RANK_POINTS.length?RANK_POINTS[rank-1]:0;});
   return rows;
 }
 function cpuTargetScore(rng,range){return range[0]+rng()*(range[1]-range[0]);}
@@ -483,6 +508,8 @@ var peer=null,hostConn=null,conns={},mqttClients=[];
 var members=[]; /* {id,name,vote,lastSeen} */
 var totals={}; /* id -> 累計ポイント（ホストが正） */
 var cpuOn=true;
+var displayOnly=false; /* PC表示専用ホスト（参加せず勝ち点表示） */
+try{displayOnly=localStorage.getItem("party-games-display-only")==="1";}catch(e){}
 var party=null; /* {queue:[keys],index,total} ホストが正 */
 var filterCat="すべて";
 var seenMids={},seenOrder=[],msgSeq=0,roomTimers=[],lastHostMsgAt=0;
@@ -600,7 +627,8 @@ function receive(env){
 var cur=null; /* 現在のゲーム */
 var INTRO_MS=2700;
 function buildPlayers(){
-  var players=members.map(function(m){return{id:m.id,name:m.name,isCpu:false};});
+  var players=members.filter(function(m){return!(displayOnly&&m.id==="host");})
+    .map(function(m){return{id:m.id,name:m.name,isCpu:false};});
   if(cpuOn){
     var i=0;
     while(players.length<4){players.push({id:"cpu"+i,name:CPU_NAMES[i%CPU_NAMES.length],isCpu:true});i++;}
@@ -615,6 +643,7 @@ function hostStartGame(key){
   var players=role==="practice"
     ?[{id:myId,name:myName,isCpu:false}].concat([0,1,2].map(function(i){return{id:"cpu"+i,name:CPU_NAMES[i],isCpu:true};}))
     :buildPlayers();
+  if(!players.length){toast("参加者がいません。スマホから参加するか、CPU補充をONにしてください");return;}
   var info={key:key,session:Date.now().toString(36)+randStr(4),seed:seed,players:players,
     duration:g.time,party:party?{index:party.index,total:party.total}:null};
   if(role==="host")broadcast("game-start",info);
@@ -637,6 +666,24 @@ function beginGame(info,amHost){
   renderStandings();
   updateTimerUi();
   if(!cur.participant){
+    if(isHostLogic()){
+      /* PC表示専用ホスト: ゲームには参加せず、勝ち点ボードを表示して進行だけ管理する */
+      $("stage").innerHTML='<div class="scoreboard"><h2>🏆 勝ち点ボード</h2>'+
+        '<p class="sb-sub" id="sbSub"></p><div class="sb-rows" id="sbRows"></div>'+
+        '<p class="sb-note">勝ち点: 1位 4点 ／ 2位 3点 ／ 3位 2点 ／ 4位 1点</p></div>';
+      renderScoreboard();
+      var dn=3;
+      var div=setInterval(function(){dn--;var sub=$("sbSub");
+        if(sub&&dn>0)sub.textContent="「"+g.name+"」まもなくスタート… "+dn;},900);
+      cur.intervals.push(div);
+      cur.timers.push(setTimeout(function(){
+        clearInterval(div);
+        if(!cur||cur.session!==info.session)return;
+        cur.phase="play";cur.playStartAt=Date.now();
+        renderScoreboard();startTimerUi();startHostTicks(g);
+      },INTRO_MS));
+      return;
+    }
     cur.phase="spectate";
     $("stage").innerHTML='<div class="overlay"><h2>観戦中 👀</h2><p>「'+esc(g.name)+'」が進行中です。次のゲームから参加できます。</p><p>上の順位表示で応援しよう！</p></div>';
     return;
@@ -682,6 +729,32 @@ function renderStandings(){
   box.innerHTML=rows.map(function(r){
     return '<span class="stand'+(r.id===myId?" me":"")+'"><span class="rank">'+r.rank+'</span>'+esc(r.name)+' <b>'+r.score+'</b></span>';
   }).join("");
+  renderScoreboard();
+}
+function renderScoreboard(){
+  var rowsEl=$("sbRows");if(!rowsEl||!cur)return;
+  var sub=$("sbSub"),g=gameByKeyPure(cur.key);
+  var medal=function(rank){return rank===1?"🥇":rank===2?"🥈":rank===3?"🥉":rank+"位";};
+  if(cur.phase==="intro"){
+    if(sub)sub.textContent="「"+(g?g.name:"")+"」まもなくスタート… 3";
+    var cum=cur.players.map(function(p){return{id:p.id,name:p.name,total:totals[p.id]||0};})
+      .sort(function(a,b){return b.total-a.total;});
+    var rank=0,prev=null;
+    rowsEl.innerHTML=cum.map(function(r,i){
+      if(prev===null||r.total!==prev){rank=i+1;prev=r.total;}
+      return '<div class="sb-row'+(rank===1&&r.total>0?" first":"")+'"><span class="r">'+medal(rank)+'</span>'+
+        '<span class="nm">'+esc(r.name)+'</span><span class="pts">勝ち点 '+r.total+'点</span></div>';
+    }).join("");
+  }else{
+    if(sub)sub.textContent="「"+(g?g.name:"")+"」進行中 — 現在の順位と勝ち点見込み";
+    var rows=calcRankings(cur.players,cur.scores);
+    rowsEl.innerHTML=rows.map(function(r){
+      var total=(totals[r.id]||0)+r.points;
+      return '<div class="sb-row'+(r.rank===1?" first":"")+'"><span class="r">'+medal(r.rank)+'</span>'+
+        '<span class="nm">'+esc(r.name)+'</span><span class="sc">'+r.score+'点</span>'+
+        '<span class="pts">+'+r.points+'点（勝ち点 '+total+'点）</span></div>';
+    }).join("");
+  }
 }
 function setMyScore(v){
   if(!cur)return;
@@ -968,7 +1041,7 @@ function initJankenHost(){
 /* ---------- ホスト側メッセージ ---------- */
 function stateData(){
   return{members:members.map(function(m){return{id:m.id,name:m.name,vote:m.vote||null};}),
-    totals:totals,cpuOn:cpuOn,
+    totals:totals,cpuOn:cpuOn,displayOnly:displayOnly,
     party:party?{index:party.index,total:party.total}:null,
     game:cur?{key:cur.key,session:cur.session,players:cur.players,scores:cur.scores,duration:cur.duration,party:cur.partyInfo}:null};
 }
@@ -1028,7 +1101,7 @@ function showLobbyRequest(name){
 /* ---------- ゲスト側メッセージ ---------- */
 function onHostMessage(kind,data){
   if(kind==="state"){
-    members=data.members||[];totals=data.totals||{};cpuOn=data.cpuOn!==false;
+    members=data.members||[];totals=data.totals||{};cpuOn=data.cpuOn!==false;displayOnly=!!data.displayOnly;
     var g=data.game||null;
     if(g&&(!cur||cur.session!==g.session)){
       /* 途中参加・再接続: 参加者でなければ観戦、参加者ならそのまま（開始通知を逃した場合も観戦扱いで安全に） */
@@ -1071,11 +1144,12 @@ function enterRoomUi(){
   $("qrBox").innerHTML="";
   if(url&&typeof window.QRCode!=="undefined")
     new window.QRCode($("qrBox"),{text:url,width:180,height:180,correctLevel:window.QRCode.CorrectLevel.M});
-  $("roomTitle").textContent=role==="host"?"あなたの部屋（ホスト）":"参加中の部屋";
+  $("roomTitle").textContent=role==="host"?(displayOnly?"あなたの部屋（PC表示専用）":"あなたの部屋（ホスト）"):"参加中の部屋";
   $("roomNote").textContent=role==="host"
-    ?"QRコードか招待リンクを友達に送ってください。投票が集まったらスタート！"
+    ?displayOnly?"この画面は勝ち点表示専用です。QRコードをスマホで読み取って参加してもらい、投票が集まったらスタート！":"QRコードか招待リンクを友達に送ってください。投票が集まったらスタート！"
     :"遊びたいゲームに投票しよう。ホストがスタートすると全員の画面が切り替わります。";
   $("cpuRow").style.display=role==="host"?"flex":"none";
+  $("displayRow").style.display=role==="host"?"flex":"none";
   $("resetTotalsBtn").style.display=role==="host"?"":"none";
   render();
 }
@@ -1190,6 +1264,27 @@ function vote(key){
   if(role==="host"){var m=memberById("host");if(m)m.vote=next;broadcastState();}
   else{var me=memberById(myId);if(me)me.vote=next;sendToHost("vote",{game:next});render();}
 }
+function renderLobbyScoreboard(){
+  var box=$("lobbyScoreboard");if(!box)return;
+  if(!(role==="host"&&displayOnly)){box.hidden=true;box.innerHTML="";return;}
+  var names={};members.forEach(function(m){names[m.id]=m.name;});
+  var rows=Object.keys(totals).filter(function(id){return id!=="host";}).map(function(id){
+    var name=names[id];
+    if(!name&&id.indexOf("cpu")===0)name=CPU_NAMES[parseInt(id.slice(3),10)%CPU_NAMES.length];
+    return{name:name||id,total:totals[id]||0};
+  }).sort(function(a,b){return b.total-a.total;});
+  var html="<h3>🏆 勝ち点（累計）</h3>";
+  if(!rows.length)html+='<div class="lb-row"><span>まだ勝ち点はありません</span></div>';
+  else{
+    var rank=0,prev=null;
+    html+=rows.map(function(r,i){
+      if(prev===null||r.total!==prev){rank=i+1;prev=r.total;}
+      var medal=rank===1?"🥇":rank===2?"🥈":rank===3?"🥉":rank+"位";
+      return '<div class="lb-row"><span>'+medal+'</span><span>'+esc(r.name)+'</span><span class="pts">'+r.total+'点</span></div>';
+    }).join("");
+  }
+  box.innerHTML=html;box.hidden=false;
+}
 function render(){
   renderStatus();
   /* フィルタ */
@@ -1206,7 +1301,7 @@ function render(){
     var li=document.createElement("li");
     li.innerHTML='<span class="avatar" style="background:'+avatarColor(m.id)+'">'+esc((m.name||"?").slice(0,1))+'</span>'+
       '<span>'+esc(m.name)+(m.id===myId?"（あなた）":"")+'</span>';
-    if(m.id==="host")li.innerHTML+='<span class="badge">ホスト</span>';
+    if(m.id==="host")li.innerHTML+='<span class="badge">'+(displayOnly?"表示専用ホスト":"ホスト")+'</span>';
     else if(m.vote&&gameByKeyPure(m.vote))li.innerHTML+='<span class="badge vote">'+esc(gameByKeyPure(m.vote).name)+'</span>';
     if(totals[m.id])li.innerHTML+='<span class="badge total">累計 '+totals[m.id]+'pt</span>';
     list.appendChild(li);
@@ -1217,6 +1312,9 @@ function render(){
     list.appendChild(li2);
   }
   $("cpuToggle").className="switch"+(cpuOn?" on":"");
+  $("displayToggle").className="switch"+(displayOnly?" on":"");
+  document.body.classList.toggle("display-only",role==="host"&&displayOnly);
+  renderLobbyScoreboard();
   /* カード */
   var grid=$("gameGrid");grid.innerHTML="";
   GAMES.filter(function(g){return filterCat==="すべて"||g.cat===filterCat;}).forEach(function(g){
@@ -1248,12 +1346,13 @@ function render(){
   /* ヒント・開始バー */
   var hint=$("gamesHint"),bar=$("startBar");
   if(role==="host"){
-    hint.textContent="カードをタップで投票。みんなの希望を見てスタートしよう（"+members.length+"人"+(cpuOn&&members.length<4?"＋CPU":"")+"）";
+    var playerCount=members.length-(displayOnly?1:0);
+    hint.textContent="カードをタップで投票。みんなの希望を見てスタートしよう（参加者"+playerCount+"人"+(cpuOn&&playerCount<4?"＋CPU":"")+"）";
     bar.hidden=false;
     var top=topVotedGame();
     $("startTopBtn").textContent=top?"「"+top.name+"」でスタート":"最多投票でスタート";
     $("startTopBtn").disabled=!top;
-    $("partyNote").textContent="🏆 パーティーモード: ランダム抽選（重複なし）で連続プレイし、順位ポイント（1位10/2位7/3位4/4位2/5位以下1）を競います。単発プレイでも累計に加算されます。";
+    $("partyNote").textContent="🏆 パーティーモード: ランダム抽選（重複なし）で連続プレイし、勝ち点（1位4点/2位3点/3位2点/4位1点）を競います。単発プレイでも累計に加算されます。";
   }else if(role==="guest"){
     hint.textContent="遊びたいゲームをタップして投票しよう。スタートはホストが押します";
     bar.hidden=true;$("partyNote").textContent="";
@@ -2223,6 +2322,13 @@ $("copyBtn").addEventListener("click",function(){
   if(navigator.clipboard&&navigator.clipboard.writeText)
     navigator.clipboard.writeText(url).then(function(){toast("招待リンクをコピーしました");},function(){toast(url);});
   else{$("inviteLink").select();toast("リンクを選択しました。コピーしてください");}
+});
+$("displayToggle").addEventListener("click",function(){
+  if(role!=="host")return;
+  displayOnly=!displayOnly;
+  try{localStorage.setItem("party-games-display-only",displayOnly?"1":"0");}catch(e){}
+  toast(displayOnly?"PC表示専用 ON（この画面は勝ち点表示だけ、次のゲームから反映）":"PC表示専用 OFF（ホストも参加します）");
+  enterRoomUi();broadcastState();
 });
 $("cpuToggle").addEventListener("click",function(){
   if(role!=="host")return;
