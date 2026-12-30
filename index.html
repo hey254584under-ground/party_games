@@ -466,14 +466,14 @@ var GAMES=[
 {key:"arrow-swipe",name:"矢印スワイプ",cat:"連打・スピード",icon:"➡️",color:"#dbeafe",time:20,cpu:[90,190],desc:"矢印の方向へ素早く",how:"表示された矢印の方向へスワイプ、または方向ボタンをタップ。正解+10点です。"},
 {key:"early-press",name:"早押しダッシュ",cat:"反射・タイミング",icon:"⚡",color:"#fff3c4",time:30,cpu:[700,1500],desc:"合図で素早くタップ",how:"「GO!」が出たら即タップ。早いほど高得点。フライングは-100点！全5回。"},
 {key:"fishing",name:"魚つりバトル",cat:"反射・タイミング",icon:"🎣",color:"#d6f0ff",time:30,cpu:[600,1300],desc:"アタリでタップ、ニセに注意",how:"魚が跳ねたら即タップ！ただの波紋でタップすると-50点。全4回。"},
-{key:"one-mole",name:"一発モグラ",cat:"反射・タイミング",icon:"🔨",color:"#f3e2c7",time:20,cpu:[80,170],desc:"出たモグラを即タップ",how:"ランダムな場所に出るモグラを素早くタップ。正解+10点、20秒勝負。"},
+{key:"one-mole",name:"一発モグラ",cat:"反射・タイミング",icon:"🔨",color:"#f3e2c7",time:20,cpu:[70,140],desc:"出たモグラを即タップ",how:"モグラは全16回、ランダムな場所に出ます。素早くタップで+10点。"},
 {key:"gauge-stop",name:"ゲージストップ",cat:"反射・タイミング",icon:"🎯",color:"#ffe3ec",time:25,cpu:[220,430],desc:"中央ゾーンで止めろ",how:"動くマーカーを中央の緑ゾーンで止めよう。中心に近いほど高得点×5回。"},
 {key:"golf",name:"ゴルフパット",cat:"反射・タイミング",icon:"⛳",color:"#d9f4e8",time:25,cpu:[150,280],desc:"パワーを目標距離に合わせる",how:"パワーゲージを目標の距離ぴったりで止めよう。近いほど高得点×3回。"},
 {key:"hammer",name:"ハンマー投げ",cat:"反射・タイミング",icon:"🔄",color:"#e6e0ff",time:25,cpu:[150,280],desc:"回転する角度を止めろ",how:"回転する針を目標ゾーンで止めよう。中心に近いほど高得点×3回。"},
 {key:"shooting",name:"射的タイミング",cat:"反射・タイミング",icon:"🎪",color:"#ffe9d6",time:25,cpu:[220,430],desc:"動く的を撃て",how:"左右に動く的が中央に来た瞬間に撃とう。中心ほど高得点×5回。"},
 {key:"perfect5",name:"ぴったり5秒",cat:"反射・タイミング",icon:"⏱️",color:"#dbeafe",time:25,cpu:[120,260],desc:"5.00秒で止められるか",how:"スタートしたらタイマーが消えます。5.00秒ぴったりで止めよう×2回。誤差が小さいほど高得点。"},
 {key:"spring-jump",name:"バネためジャンプ",cat:"反射・タイミング",icon:"🐸",color:"#d9f4e8",time:25,cpu:[150,280],desc:"長押しで高さを合わせる",how:"ボタンを長押しでためて離すとジャンプ。目標の高さに近いほど高得点×3回。"},
-{key:"rhythm",name:"リズムタップ",cat:"反射・タイミング",icon:"🎵",color:"#ffe3ec",time:25,cpu:[180,380],desc:"ノーツをラインでタップ",how:"流れてくる音符が判定ラインに重なった瞬間にタップ！ぴったりで高得点。"},
+{key:"rhythm",name:"リズムタップ",cat:"反射・タイミング",icon:"🎵",color:"#ffe3ec",time:25,cpu:[180,380],desc:"ノーツをラインでタップ",how:"音符は全24個。判定ラインに重なった瞬間にタップ！ぴったりで高得点。"},
 {key:"calc",name:"計算バトル",cat:"頭脳・記憶",icon:"🧮",color:"#fff3c4",time:25,cpu:[80,180],desc:"四則演算4択",how:"計算問題の答えを4択から選ぼう。正解+10点、速さボーナスあり。"},
 {key:"stroop",name:"色文字バトル",cat:"頭脳・記憶",icon:"🌈",color:"#ffe3ec",time:25,cpu:[80,170],desc:"文字の色を答えよう",how:"文字の意味ではなく「色」を答えよう。正解+10点、速さボーナスあり。"},
 {key:"prefecture",name:"都道府県クイズ",cat:"頭脳・記憶",icon:"🗾",color:"#d6f0ff",time:30,cpu:[50,120],desc:"県庁所在地・特産クイズ",how:"都道府県クイズに4択で答えよう。正解+10点、速さボーナスあり。"},
@@ -484,8 +484,8 @@ var GAMES=[
 {key:"treasure",name:"宝箱えらび",cat:"運・読み合い",icon:"💎",color:"#fff3c4",time:20,cpu:[-20,220],desc:"当たり・はずれ・爆弾",how:"3つの宝箱から1つ選ぼう。当たり+100、はずれ+20、爆弾-50。全3回。"},
 {key:"dice",name:"サイコロバトル",cat:"運・読み合い",icon:"🎲",color:"#ffe3ec",time:25,cpu:[8,16],desc:"3回振って合計勝負",how:"サイコロを3回振って合計がスコア。最後に1回だけ振り直しも選べます。"},
 {key:"janken",name:"じゃんけん大会",cat:"運・読み合い",icon:"✊",color:"#ffe9d6",time:32,cpu:[0,0],desc:"全員同時じゃんけん",how:"全員同時に出します。勝った相手1人につき+10点×5回。読み合いが大事！"},
-{key:"whack",name:"もぐらたたき",cat:"タップ・アクション",icon:"🐹",color:"#f3e2c7",time:20,cpu:[12,28],desc:"モグラ+1、爆弾-2",how:"モグラをタップで+1点。爆弾を叩くと-2点！20秒勝負。"},
-{key:"star-tap",name:"星あつめタップ",cat:"タップ・アクション",icon:"⭐",color:"#fff3c4",time:20,cpu:[90,200],desc:"動く星をタップ、爆弾回避",how:"動く星をタップで+10点。爆弾をタップすると-20点。"},
+{key:"whack",name:"もぐらたたき",cat:"タップ・アクション",icon:"🐹",color:"#f3e2c7",time:20,cpu:[12,28],desc:"モグラ+1、爆弾-2",how:"出現は全40回（モグラ32回・爆弾8回）。モグラ+1点、爆弾を叩くと-2点！"},
+{key:"star-tap",name:"星あつめタップ",cat:"タップ・アクション",icon:"⭐",color:"#fff3c4",time:20,cpu:[90,200],desc:"動く星をタップ、爆弾回避",how:"出現は全28個（星21個・爆弾7個）。星+10点、爆弾をタップすると-20点。"},
 {key:"hurdle",name:"ハードル走",cat:"タップ・アクション",icon:"🏅",color:"#d9f4e8",time:25,cpu:[60,140],desc:"タップでジャンプ",how:"ハードルは全15個。来たらタップでジャンプ！越えたら+10点。"},
 {key:"coin-collect",name:"コインあつめ",cat:"移動",icon:"🪙",color:"#fff3c4",time:30,cpu:[0,0],desc:"移動してコインを集める",how:"十字キー・ドラッグ・矢印キーで移動してコインを集めよう。みんなの位置が見えます。"},
 {key:"tag",name:"鬼ごっこタグ",cat:"移動",icon:"👹",color:"#ffe3ec",time:30,cpu:[0,0],desc:"鬼から逃げ切れ",how:"鬼に触れると鬼が交代。鬼でない時間がスコアです。みんなの位置が見えます。"}
@@ -1559,28 +1559,30 @@ function gaugeEngine(ctx,opt){
   var btn=bigTap(opt.button||"止める！");btn.classList.add("action-btn");
   ctx.stage.appendChild(info);ctx.stage.appendChild(visual);ctx.stage.appendChild(wrap);ctx.stage.appendChild(btn);ctx.stage.appendChild(sub);
   var zone=wrap.querySelector(".zone"),marker=wrap.querySelector(".marker");
-  var round=0,pos=0,dir=1,running=true,target=50,speed=opt.speed||1.6;
+  var round=0,pos=0,running=true,target=50,speed=opt.speed||1.6,roundStartAt=0;
   function startRound(){
     if(round>=opt.rounds){ctx.finish();return;}
     target=opt.randomTarget?25+ctx.rng()*50:50;
     var zw=opt.zoneWidth||16;
     zone.style.left=(target-zw/2)+"%";zone.style.width=zw+"%";
-    pos=0;dir=1;running=true;
+    pos=0;running=true;roundStartAt=Date.now();
     info.textContent="第"+(round+1)+"回 / "+opt.rounds+"回"+(opt.targetLabel?"　目標: "+opt.targetLabel(target):"");
     visual.textContent=opt.emoji;
     visual.style.transform="";
   }
+  function currentPos(){
+    var dist=(Date.now()-roundStartAt)/1000*speed*62.5; /* %/秒（全端末共通） */
+    var m=dist%200;return m<=100?m:200-m;
+  }
   ctx.interval(function(){
     if(!running||ctx.done)return;
-    pos+=dir*speed;
-    if(pos>=100){pos=100;dir=-1;}
-    if(pos<=0){pos=0;dir=1;}
+    pos=currentPos();
     marker.style.left=pos+"%";
     if(opt.onMove)opt.onMove(pos,visual);
   },16);
   press(btn,function(){
     if(!running||ctx.done)return;
-    running=false;
+    running=false;pos=currentPos();
     var err=Math.abs(pos-target);
     var pts=Math.max(0,Math.round(100-err*2.2));
     ctx.addScore(pts);
@@ -1753,30 +1755,35 @@ ENGINES["fishing"]=function(ctx){
   reactionEngine(ctx,{rounds:4,foul:50,emoji:"🎣",waitLabel:"魚が跳ねたらタップ",signalEmoji:"🐟",signalLabel:"アタリ！タップ！",fake:true});
 };
 ENGINES["one-mole"]=function(ctx){
+  /* 出現は全16回固定・固定スケジュール（位置はseedで全員同じ順序） */
+  var TOTAL=16,GAP_MS=1150,SHOW_MS=900;
   var info=infoEl("モグラが出たら即タップ！");
   var field=el('<div class="mole-field"></div>');
   var mole=document.createElement("button");mole.type="button";mole.className="mole-one";mole.textContent="🐹";
   field.appendChild(mole);
   ctx.stage.appendChild(info);ctx.stage.appendChild(field);
-  var visible=false;
-  function spawn(){
-    if(ctx.done)return;
-    mole.style.left=(8+ctx.rng()*78)+"%";
-    mole.style.top=(10+ctx.rng()*72)+"%";
-    mole.style.display="grid";visible=true;
+  var spots=[];
+  for(var i=0;i<TOTAL;i++)spots.push({x:8+ctx.rng()*78,y:10+ctx.rng()*72});
+  var visible=false,current=-1;
+  function spawn(i){
+    if(ctx.done||i>=TOTAL)return;
+    current=i;visible=true;
+    mole.style.left=spots[i].x+"%";mole.style.top=spots[i].y+"%";
+    mole.style.display="grid";
     ctx.timeout(function(){
-      if(visible){visible=false;mole.style.display="none";ctx.timeout(spawn,250+ctx.rng()*500);}
-    },950);
+      if(current===i&&visible){visible=false;mole.style.display="none";}
+    },SHOW_MS);
   }
+  for(var j=0;j<TOTAL;j++)(function(idx){
+    ctx.timeout(function(){spawn(idx);},400+idx*GAP_MS);
+  })(j);
   press(mole,function(ev){
     ev.stopPropagation();
     if(!visible)return;
     visible=false;mole.style.display="none";
     ctx.addScore(10);info.textContent="ヒット！ "+ctx.score+"点";
-    ctx.timeout(spawn,200+ctx.rng()*450);
   });
-  spawn();
-  ctx.timeout(function(){ctx.finish();},ctx.g.time*1000);
+  ctx.timeout(function(){ctx.finish();},400+(TOTAL-1)*GAP_MS+SHOW_MS+400);
 };
 ENGINES["gauge-stop"]=function(ctx){
   gaugeEngine(ctx,{rounds:5,emoji:"🎯",speed:1.9,zoneWidth:16,hint:"中央の緑ゾーンで止めよう"});
@@ -1793,21 +1800,22 @@ ENGINES["hammer"]=function(ctx){
   var btn=bigTap("放つ！");btn.classList.add("action-btn");
   ctx.stage.appendChild(info);ctx.stage.appendChild(dial);ctx.stage.appendChild(btn);ctx.stage.appendChild(sub);
   var needle=dial.querySelector(".hammer-needle"),zoneEl=dial.querySelector(".hammer-zone");
-  var round=0,angle=0,running=true,target=0;
+  var round=0,angle=0,running=true,target=0,startAngle=0,roundStartAt=0;
   function startRound(){
     if(round>=3){ctx.finish();return;}
-    target=ctx.rng()*360;angle=ctx.rng()*360;running=true;
+    target=ctx.rng()*360;startAngle=ctx.rng()*360;angle=startAngle;running=true;roundStartAt=Date.now();
     zoneEl.style.transform="rotate("+target+"deg)";
     info.textContent="第"+(round+1)+"回 / 3回";
   }
+  function currentAngle(){return (startAngle+(Date.now()-roundStartAt)*0.4375)%360;}
   ctx.interval(function(){
     if(!running||ctx.done)return;
-    angle=(angle+7)%360;
+    angle=currentAngle();
     needle.style.transform="rotate("+angle+"deg) translateY(-92px)";
   },16);
   press(btn,function(){
     if(!running||ctx.done)return;
-    running=false;
+    running=false;angle=currentAngle();
     var diff=Math.abs(((angle-target)%360+540)%360-180);
     var pts=Math.max(0,Math.round(100-diff*1.1));
     ctx.addScore(pts);
@@ -1823,23 +1831,25 @@ ENGINES["shooting"]=function(ctx){
   var btn=bigTap("撃つ！");btn.classList.add("action-btn");
   ctx.stage.appendChild(info);ctx.stage.appendChild(range);ctx.stage.appendChild(btn);ctx.stage.appendChild(sub);
   var target=range.querySelector(".shoot-target");
-  var round=0,pos=0,dir=1,running=true;
+  var round=0,pos=0,running=true,roundStartAt=0;
   function startRound(){
     if(round>=5){ctx.finish();return;}
-    pos=0;dir=1;running=true;
+    pos=0;running=true;roundStartAt=Date.now();
     info.textContent="第"+(round+1)+"回 / 5回";
     target.textContent="🎯";
   }
+  function currentPos(){
+    var dist=(Date.now()-roundStartAt)/1000*106.25;
+    var m=dist%200;return m<=100?m:200-m;
+  }
   ctx.interval(function(){
     if(!running||ctx.done)return;
-    pos+=dir*1.7;
-    if(pos>=100){pos=100;dir=-1;}
-    if(pos<=0){pos=0;dir=1;}
+    pos=currentPos();
     target.style.left=pos+"%";
   },16);
   press(btn,function(){
     if(!running||ctx.done)return;
-    running=false;
+    running=false;pos=currentPos();
     var err=Math.abs(pos-50);
     var pts=Math.max(0,Math.round(100-err*2.2));
     ctx.addScore(pts);
@@ -1892,7 +1902,7 @@ ENGINES["spring-jump"]=function(ctx){
   var btn=bigTap("長押し！");btn.classList.add("action-btn");
   ctx.stage.appendChild(info);ctx.stage.appendChild(scene);ctx.stage.appendChild(gaugeWrap);ctx.stage.appendChild(btn);ctx.stage.appendChild(sub);
   var frog=scene.querySelector(".jump-frog"),targetEl=scene.querySelector(".jump-target"),fill=gaugeWrap.querySelector(".charge-fill");
-  var round=0,target=50,charge=0,charging=false,locked=false;
+  var round=0,target=50,charge=0,charging=false,locked=false,chargeStartAt=0;
   function startRound(){
     if(round>=3){ctx.finish();return;}
     target=30+ctx.rng()*55;charge=0;locked=false;
@@ -1903,13 +1913,14 @@ ENGINES["spring-jump"]=function(ctx){
   }
   ctx.interval(function(){
     if(!charging||locked||ctx.done)return;
-    charge=Math.min(100,charge+1.6);
+    charge=Math.min(100,(Date.now()-chargeStartAt)/10); /* 100%/秒 */
     fill.style.width=charge+"%";
     frog.style.transform="scaleY("+(1-charge/260)+")";
   },16);
-  ctx.on(btn,"pointerdown",function(ev){ev.preventDefault();if(!locked)charging=true;});
+  ctx.on(btn,"pointerdown",function(ev){ev.preventDefault();if(!locked&&!charging){charging=true;chargeStartAt=Date.now();}});
   function release(){
     if(!charging||locked||ctx.done)return;
+    charge=Math.min(100,(Date.now()-chargeStartAt)/10);
     charging=false;locked=true;
     frog.style.transform="";
     frog.style.bottom=Math.max(4,charge*0.92)+"%";
@@ -1926,34 +1937,45 @@ ENGINES["spring-jump"]=function(ctx){
   ctx.timeout(function(){ctx.finish();},ctx.g.time*1000);
 };
 ENGINES["rhythm"]=function(ctx){
+  /* ノーツは全24個固定・固定スケジュール、落下速度は経過時間ベース */
+  var TOTAL=24,GAP_MS=760,FALL_PCT_PER_SEC=96.9;
   var info=infoEl("音符がラインに重なったらタップ！");
   var lane=el('<div class="rhythm-lane"><div class="rhythm-line"></div></div>');
   var area=tapArea("🎵","タップ！");
   ctx.stage.appendChild(info);ctx.stage.appendChild(lane);ctx.stage.appendChild(area);
-  var notes=[],spawned=0,total=24;
-  var spawnIv=ctx.interval(function(){
-    if(spawned>=total){clearInterval(spawnIv);return;}
-    spawned++;
-    var n=el('<div class="rhythm-note">♪</div>');
-    n.style.left=(12+ctx.rng()*76)+"%";
-    lane.appendChild(n);
-    notes.push({el:n,y:-8,hit:false});
-  },760);
+  var startAt=Date.now(),notes=[];
+  for(var i=0;i<TOTAL;i++){
+    notes.push({x:12+ctx.rng()*76,spawnAt:600+i*GAP_MS,el:null,hit:false,shown:false});
+  }
+  function noteY(n,t){return -8+(t-n.spawnAt)/1000*FALL_PCT_PER_SEC;}
   ctx.interval(function(){
+    if(ctx.done)return;
+    var t=Date.now()-startAt;
     notes.forEach(function(n){
       if(n.hit)return;
-      n.y+=1.55;
-      n.el.style.top=n.y+"%";
-      if(n.y>104){n.hit=true;n.el.remove();}
+      if(!n.shown&&t>=n.spawnAt){
+        n.shown=true;
+        n.el=el('<div class="rhythm-note">♪</div>');
+        n.el.style.left=n.x+"%";
+        lane.appendChild(n.el);
+      }
+      if(n.shown&&n.el){
+        var y=noteY(n,t);
+        n.el.style.top=y+"%";
+        if(y>104){n.hit=true;n.el.remove();}
+      }
     });
-    notes=notes.filter(function(n){return !n.hit;});
   },16);
   press(area,function(){
     if(ctx.done)return;
-    var best=null,bd=1e9;
-    notes.forEach(function(n){var d=Math.abs(n.y-82);if(d<bd){bd=d;best=n;}});
+    var t=Date.now()-startAt,best=null,bd=1e9;
+    notes.forEach(function(n){
+      if(n.hit||!n.shown)return;
+      var d=Math.abs(noteY(n,t)-82);
+      if(d<bd){bd=d;best=n;}
+    });
     if(best&&bd<13){
-      best.hit=true;best.el.remove();
+      best.hit=true;if(best.el)best.el.remove();
       var pts=bd<4?30:bd<8?20:10;
       ctx.addScore(pts);
       info.textContent=(pts===30?"PERFECT!":pts===20?"GOOD!":"OK")+" +"+pts+"点";
@@ -1961,7 +1983,7 @@ ENGINES["rhythm"]=function(ctx){
       info.textContent="まだ早い／遅い…";
     }
   });
-  ctx.timeout(function(){ctx.finish();},ctx.g.time*1000);
+  ctx.timeout(function(){ctx.finish();},600+(TOTAL-1)*GAP_MS+1400);
 };
 ENGINES["calc"]=function(ctx){
   quizEngine(ctx,function(){
@@ -2147,6 +2169,8 @@ ENGINES["janken"]=function(ctx){
   ctx.timeout(function(){ctx.finish(ctx.score);},ctx.g.time*1000);
 };
 ENGINES["whack"]=function(ctx){
+  /* 出現は全40回固定（モグラ32回・爆弾8回、順番と場所はseedで全員同じ） */
+  var TOTAL=40,BOMBS=8,GAP_MS=460,SHOW_MS=850;
   var info=infoEl("モグラ+1点 / 爆弾-2点");
   var grid=el('<div class="grid9"></div>');
   var cells=[];
@@ -2164,46 +2188,64 @@ ENGINES["whack"]=function(ctx){
     cells.push(b);grid.appendChild(b);
   }
   ctx.stage.appendChild(info);ctx.stage.appendChild(grid);
-  ctx.interval(function(){
-    if(ctx.done)return;
-    var cell=cells[Math.floor(ctx.rng()*9)];
-    if(cell.dataset.kind)return;
-    var bomb=ctx.rng()<0.22;
-    cell.dataset.kind=bomb?"bomb":"mole";
-    cell.textContent=bomb?"💣":"🐹";
+  var kinds=shuffleWith(ctx.rng,Array.from({length:TOTAL},function(_,k){return k<BOMBS?"bomb":"mole";}));
+  var plan=[],prevCell=-1,prev2Cell=-1;
+  for(var n=0;n<TOTAL;n++){
+    var cellIdx=Math.floor(ctx.rng()*9),guard=0;
+    while((cellIdx===prevCell||cellIdx===prev2Cell)&&guard++<20)cellIdx=Math.floor(ctx.rng()*9);
+    plan.push({cell:cellIdx,kind:kinds[n]});
+    prev2Cell=prevCell;prevCell=cellIdx;
+  }
+  plan.forEach(function(step,idx){
     ctx.timeout(function(){
-      if(cell.dataset.kind){cell.dataset.kind="";cell.textContent="🕳️";}
-    },750+ctx.rng()*450);
-  },420);
-  ctx.timeout(function(){ctx.finish();},ctx.g.time*1000);
+      if(ctx.done)return;
+      var cell=cells[step.cell];
+      cell.dataset.kind=step.kind;
+      cell.textContent=step.kind==="bomb"?"💣":"🐹";
+      ctx.timeout(function(){
+        if(cell.dataset.kind===step.kind){cell.dataset.kind="";cell.textContent="🕳️";}
+      },SHOW_MS);
+    },400+idx*GAP_MS);
+  });
+  ctx.timeout(function(){ctx.finish();},400+(TOTAL-1)*GAP_MS+SHOW_MS+400);
 };
 ENGINES["star-tap"]=function(ctx){
+  /* 出現は全28個固定（星21個・爆弾7個、順番・場所・速さはseedで全員同じ） */
+  var TOTAL=28,BOMBS=7,GAP_MS=650,LIFE_MS=2600;
   var info=infoEl("星+10点 / 爆弾-20点");
   var field=el('<div class="star-field"></div>');
   ctx.stage.appendChild(info);ctx.stage.appendChild(field);
-  var items=[];
-  function spawn(){
+  var kinds=shuffleWith(ctx.rng,Array.from({length:TOTAL},function(_,k){return k<BOMBS;/*true=爆弾*/}));
+  var plan=kinds.map(function(bomb){
+    return{bomb:bomb,x:8+ctx.rng()*80,y:8+ctx.rng()*78,
+      vx:(ctx.rng()-.5)*36,vy:(ctx.rng()-.5)*36}; /* %/秒 */
+  });
+  var items=[],lastTick=Date.now();
+  function spawn(idx){
     if(ctx.done)return;
-    var bomb=ctx.rng()<0.25;
+    var spec=plan[idx];
     var b=document.createElement("button");b.type="button";b.className="star-item";
-    b.textContent=bomb?"💣":"⭐";
-    var it={el:b,x:8+ctx.rng()*80,y:8+ctx.rng()*78,vx:(ctx.rng()-.5)*1.1,vy:(ctx.rng()-.5)*1.1,bomb:bomb,dead:false};
+    b.textContent=spec.bomb?"💣":"⭐";
+    var it={el:b,x:spec.x,y:spec.y,vx:spec.vx,vy:spec.vy,bomb:spec.bomb,dead:false};
     b.style.left=it.x+"%";b.style.top=it.y+"%";
     press(b,function(ev){
       ev.stopPropagation();
       if(it.dead||ctx.done)return;
       it.dead=true;b.remove();
-      ctx.addScore(bomb?-20:10);
+      ctx.addScore(it.bomb?-20:10);
       info.textContent=ctx.score+"点";
     });
     field.appendChild(b);items.push(it);
-    ctx.timeout(function(){if(!it.dead){it.dead=true;b.remove();}},2600);
+    ctx.timeout(function(){if(!it.dead){it.dead=true;b.remove();}},LIFE_MS);
   }
-  ctx.interval(spawn,650);spawn();spawn();
+  plan.forEach(function(_,idx){
+    ctx.timeout(function(){spawn(idx);},200+idx*GAP_MS);
+  });
   ctx.interval(function(){
+    var now=Date.now(),dt=Math.min(0.1,(now-lastTick)/1000);lastTick=now;
     items.forEach(function(it){
       if(it.dead)return;
-      it.x+=it.vx;it.y+=it.vy;
+      it.x+=it.vx*dt;it.y+=it.vy*dt;
       if(it.x<4||it.x>92)it.vx*=-1;
       if(it.y<4||it.y>90)it.vy*=-1;
       it.x=Math.max(2,Math.min(94,it.x));it.y=Math.max(2,Math.min(92,it.y));
