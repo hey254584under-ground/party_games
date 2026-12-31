@@ -222,7 +222,7 @@ background:conic-gradient(from -18deg,rgba(47,191,143,.75) 0deg 36deg,transparen
 .hurdle-track .ground{position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(255,248,231,.35)}
 /* スマホ操作ゲーム */
 .wide-action{height:72px;min-height:64px}
-.pinch-area{position:relative;flex:1;width:100%;min-height:240px;background:rgba(255,248,231,.1);border:2px solid var(--line);border-radius:24px;overflow:hidden;touch-action:none}
+.pinch-area{position:relative;flex:1;width:100%;min-height:0;background:rgba(255,248,231,.1);border:2px solid var(--line);border-radius:24px;overflow:hidden;touch-action:none}
 .pinch-target{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:4px dashed rgba(255,248,231,.9);border-radius:50%;pointer-events:none}
 .pinch-balloon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none;line-height:1}
 .pinch-slider{width:min(560px,100%);height:44px;flex:none;touch-action:auto;accent-color:var(--accent)}
@@ -230,7 +230,7 @@ background:conic-gradient(from -18deg,rgba(47,191,143,.75) 0deg 36deg,transparen
 .soda-bottle{position:relative;width:min(48vw,200px);height:min(44dvh,330px);flex:none;border:4px solid rgba(255,248,231,.65);border-radius:34px 34px 42px 42px;overflow:hidden;background:rgba(255,248,231,.1);cursor:pointer;touch-action:none}
 .soda-fill{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(47,191,143,.75) 30%,rgba(58,160,255,.8));transition:height .15s}
 .soda-emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:76px;line-height:1;pointer-events:none}
-.tilt-field{position:relative;flex:1;width:100%;min-height:300px;background:rgba(255,248,231,.1);border:2px solid var(--line);border-radius:24px;overflow:hidden;touch-action:none}
+.tilt-field{position:relative;flex:1;width:100%;min-height:0;background:rgba(255,248,231,.1);border:2px solid var(--line);border-radius:24px;overflow:hidden;touch-action:none}
 .tilt-goal{position:absolute;font-size:64px;line-height:1;transform:translate(-50%,-50%);pointer-events:none}
 .tilt-cursor{position:absolute;width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,var(--accent),var(--accent2));border:4px solid #fff;box-shadow:var(--shadow);transform:translate(-50%,-50%);pointer-events:none;z-index:2}
 /* 移動系: 正方形アリーナ＋下半分ジョイスティック */
@@ -291,6 +291,218 @@ body.display-only .overlay h2{font-size:clamp(32px,5vw,52px)}
 .ready-btn:disabled{opacity:.75}
 .ready-status{font-weight:900;color:var(--ink);font-size:clamp(16px,4.4vw,20px);margin:0;text-align:center}
 .force-btn{font-size:14px;padding:10px 20px;min-height:48px}
+
+/* ===== Flat design refresh ===== */
+:root{
+ --bg:#f4f6f8;--bg2:#edf1f5;--ink:#17212b;--muted:#667482;
+ --card:#ffffff;--card-ink:#17212b;--card-muted:#697784;
+ --accent:#2563eb;--accent2:#2563eb;--green:#15966b;--blue:#2563eb;
+ --line:#dce3e9;--radius:14px;--shadow:0 1px 3px rgba(20,35,50,.06),0 8px 24px rgba(20,35,50,.045);
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);line-height:1.6}
+nav{background:#fff;border-bottom:1px solid var(--line);backdrop-filter:none}
+.nav-in{min-height:62px;padding:10px 0}
+.logo{font-size:17px;color:#17212b;letter-spacing:0}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:#e8efff;color:#2458c5;font-size:19px}
+.nav-status{color:#657381;border:1px solid var(--line);background:#f7f9fb}
+.nav-status.on{background:#e4f6ee;color:#08764e;border-color:#b9e8d2}
+.wrap{width:min(1240px,100% - 40px);padding:26px 0 64px}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.25;letter-spacing:-.035em;margin:14px 0 8px;color:#14202b}
+h1 .grad{color:#2563eb;background:none}
+.lead{color:#637180;font-size:14px;margin-bottom:24px;max-width:850px}
+.layout{grid-template-columns:minmax(275px,320px) minmax(0,1fr);gap:24px}
+.card{border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px}
+.card h2{font-size:18px;letter-spacing:-.02em;margin-bottom:14px}
+.card .note{color:#73808c;line-height:1.65}
+label.field{color:#344252;margin:14px 0 6px;font-size:12px;letter-spacing:.02em}
+input[type=text]{border:1px solid #cfd8e1;border-radius:9px;padding:12px 13px;background:#fff;color:#17212b}
+input[type=text]:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.btn{border-radius:9px;background:#edf1f5;color:#263545;box-shadow:none;padding:11px 16px;font-weight:750;transition:background .15s,transform .15s}
+.btn:hover{background:#e1e8ef}
+.btn.primary{background:#2563eb;color:#fff;box-shadow:none}
+.btn.primary:hover{background:#1d4ed8}
+.btn.green{background:#13865f;color:#fff}
+.btn.green:hover{background:#0e704f}
+.btn.block{margin-top:10px}
+.btn:active{transform:translateY(1px) scale(.99)}
+.or{color:#8a96a1;margin:14px 0 0}
+.or:before,.or:after{background:#e2e7ec}
+.room-code{font-size:34px;color:#1e293b;letter-spacing:.22em}
+.room-code-label{color:#7b8792}
+.members li{background:#f3f6f9;border:1px solid #e6ebef;border-radius:9px;padding:8px 10px}
+.badge{background:#fff0d2;color:#8a5700}
+.badge.vote{background:#e4f6ee;color:#08764e}
+.badge.total{background:#e9edff;color:#3f51a5}
+.toggle-row{font-size:13px;color:#344252;gap:9px}
+.switch{width:46px;height:26px;background:#cbd4dc}
+.switch:after{width:18px;height:18px;top:4px;left:4px}
+.switch.on:after{left:24px}
+.games-head{align-items:center;margin:2px 0 12px;gap:10px}
+.games-head h2{font-size:21px;color:#17212b;letter-spacing:-.025em}
+.games-head p{color:#75818c}
+.filters{padding:4px 0 14px;gap:7px}
+.chip{border:1px solid #d6dee6;background:#fff;color:#526170;border-radius:8px;padding:8px 13px;font-size:13px;min-height:38px}
+.chip:hover{border-color:#9db6e8}
+.chip.on{background:#eaf0ff;color:#1d4ed8;border-color:#b8caf7}
+.games{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
+.game{background:#fff;border:1px solid #e0e6eb;border-radius:12px;padding:15px;box-shadow:0 1px 2px rgba(20,35,50,.04);gap:6px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.game:hover{border-color:#a9bfe9;box-shadow:0 5px 16px rgba(25,55,100,.08);transform:translateY(-2px)}
+.game.mine{border:2px solid #2563eb;padding:14px;background:#fbfcff}
+.game .icon{width:44px;height:44px;border-radius:10px;background:#f0f4fa;font-size:25px}
+.game h3{font-size:16px;color:#1c2935}
+.game .meta{color:#788591;font-size:11px}
+.game .desc{color:#687684;line-height:1.55}
+.voter{background:#e8f6ef;color:#08764e}
+.game .actions .btn{border-radius:8px}
+.startbar{padding:14px;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.startbar .btn{font-size:14px;padding:11px 15px}
+#lobbyRequest{background:#fff8e8;border:1px solid #f0d9a7;border-radius:10px;color:#74500b}
+#gameView{background:#f3f6f9;color:#17212b}
+.game-bar{background:#fff;color:#17212b;border-bottom:1px solid #dce3e9;padding:10px 16px}
+.game-bar .title{color:#17212b}
+.game-bar .timer{background:#eef2f6;color:#263545;border-radius:8px}
+#standings{background:#f8fafc;border-bottom:1px solid #e1e7ec;padding:8px 14px}
+.stand{background:#fff;border:1px solid #e1e7ec;color:#263545;border-radius:9px}
+.stand.me{outline:2px solid #2563eb}
+.stand .rank{background:#e9efff;color:#2454bb}
+#timebarWrap{height:5px;background:#e1e7ec}
+#timebar{background:#2563eb}
+#stage{color:#17212b}
+.stage-info{color:#17212b}
+.stage-sub{color:#647382}
+.big-tap{background:#2563eb;color:#fff;border-radius:18px;box-shadow:none}
+.choice{background:#fff;border:1px solid #dce3e9;border-radius:12px;color:#1e293b;box-shadow:0 2px 5px rgba(20,35,50,.05)}
+.choice.right{background:#15966b;color:#fff}
+.choice.wrong{background:#d94848;color:#fff}
+.tap-area{background:#2563eb;border-radius:16px;box-shadow:none}
+.tap-area.signal{background:#15966b}
+.swipe-btn,.arrow-pad button,.memory-pad,.number-cell,.treasure,.janken-row button{border-radius:12px;box-shadow:0 2px 6px rgba(20,35,50,.07);border:1px solid #dce3e9}
+.mole-field,.star-field,.jump-scene,.rhythm-lane,.pinch-area,.tilt-field,.joy-zone{background:#e8edf2;border:1px solid #d4dde5;border-radius:14px}
+.hammer-dial{background:#e8edf2;border:2px solid #d4dde5}
+.trace-canvas{background:#e8edf2;border:1px solid #d4dde5;border-radius:14px}
+.soda-bottle{border-color:#aab8c5;background:#e7edf2}
+.tilt-cursor,.joy-knob{background:#2563eb;box-shadow:none}
+.joy-base{background:#d5dee7;border-color:#aebbc8}
+#toast{background:#17212b!important;border-radius:9px!important;box-shadow:0 6px 20px rgba(0,0,0,.16)!important}
+@media(max-width:860px){
+ .wrap{width:min(100% - 28px,680px);padding-top:18px;padding-bottom:170px}
+ .layout{grid-template-columns:1fr;gap:18px}
+ .games{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:9px}
+ .game{padding:12px}
+ .game.mine{padding:11px}
+ .startbar{background:#fff;border:1px solid #dce3e9;box-shadow:0 -4px 18px rgba(20,35,50,.08);border-radius:14px 14px 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+ .startbar .btn{min-height:46px;font-size:13px}
+ h1{font-size:29px}
+}
+@media(max-width:420px){.games{grid-template-columns:1fr 1fr}.game .actions{gap:5px}.game .actions .btn{font-size:12px}.card{padding:16px}}
+
+
+
+/* ===== Flat city-pop redesign ===== */
+:root{
+ --bg:#f7f5f0;--bg2:#f7f5f0;--ink:#183247;--muted:#60717b;
+ --card:#ffffff;--card-ink:#183247;--card-muted:#65747d;
+ --accent:#ed6877;--accent2:#ed6877;--green:#0b9c91;--blue:#168fc1;
+ --line:#dce3e5;--radius:7px;--shadow:0 3px 0 rgba(24,50,71,.09);
+ --font:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink)}
+nav{background:#183247;border:0;box-shadow:0 3px 0 rgba(15,37,54,.12)}
+.nav-in{min-height:64px}
+.logo{color:#fff;font-size:18px;letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border-radius:5px;margin-right:9px;background:#ed6877;color:#fff;box-shadow:4px 4px 0 #b94f64}
+.nav-status{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08);color:#fff;border-radius:4px}
+.nav-status.on{background:#8ac34a;color:#183247;border-color:#8ac34a}
+.wrap{width:min(1240px,100% - 40px);padding-bottom:60px}
+#lobbyView>h1{position:relative;margin:42px 0 10px;max-width:900px;font-size:clamp(30px,5vw,54px);font-weight:950;letter-spacing:-.045em;line-height:1.18;color:#183247}
+h1 .grad{color:#ed6877;background:none}
+.lead{color:#65747d;font-size:14px;line-height:1.9;max-width:850px;margin-bottom:27px}
+.layout{grid-template-columns:310px minmax(0,1fr);gap:24px}
+.card{border:1px solid #e2e7e8;border-radius:7px;box-shadow:0 4px 0 rgba(24,50,71,.07);padding:22px;background:#fff}
+.card h2{font-size:18px;font-weight:900;letter-spacing:.01em;padding-bottom:12px;border-bottom:2px solid #f0b1bd;margin-bottom:14px}
+label.field{color:#344e5e;font-size:12px;letter-spacing:.04em}
+input[type=text]{border:1.5px solid #d5dfe2;border-radius:4px;background:#fbfcfc;padding:12px 13px;color:#183247}
+input[type=text]:focus{border-color:#0b9c91;box-shadow:0 0 0 3px rgba(11,156,145,.12)}
+.btn{border-radius:4px;min-height:44px;padding:11px 16px;background:#e9eff0;color:#183247;box-shadow:0 3px 0 #d3dddf;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(24,50,71,.15)}
+.btn.primary{background:#ed6877;color:#fff;box-shadow:0 3px 0 #bd5262}
+.btn.green{background:#0b9c91;color:#fff;box-shadow:0 3px 0 #08766f}
+.btn.small{border-radius:4px}
+.or{color:#849198}
+.or:before,.or:after{background:#e0e6e7}
+.room-code{color:#ed6877;letter-spacing:.2em}
+.members li{background:#f0f5f4;border-radius:4px;color:#183247}
+.badge{border-radius:3px;background:#f7c64b;color:#4d3a08}
+.badge.vote{background:#d9f1e9;color:#08766f}
+.badge.total{background:#e4eaf7;color:#344d85}
+.toggle-row{color:#344e5e}
+.switch{border-radius:4px;background:#cbd5d8}
+.switch::after{border-radius:3px}
+.switch.on{background:#0b9c91}
+.games-head{align-items:center;margin:3px 0 14px;gap:14px}
+.games-head h2{font-size:25px;letter-spacing:-.03em;color:#183247}
+.games-head p{color:#78878d;font-size:12px}
+.filters{padding:4px 2px 15px;gap:7px}
+.chip{border:1px solid #d6e0e2;background:#fff;color:#49616d;border-radius:4px;padding:8px 14px;box-shadow:0 2px 0 #e1e7e8}
+.chip.on{background:#183247;color:#fff;border-color:#183247;box-shadow:0 2px 0 #0d2232}
+.games{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.game{position:relative;overflow:hidden;min-height:190px;background:#fff;border:1px solid #e0e7e8;border-radius:6px;padding:16px;box-shadow:0 4px 0 rgba(24,50,71,.08);gap:7px;transition:transform .14s,box-shadow .14s,border-color .14s}
+.game:hover{transform:translateY(-3px);box-shadow:0 7px 0 rgba(24,50,71,.1);border-color:#b8cbd0}
+.game.mine{border:2px solid #ed6877;padding:15px;background:#fffafa}
+.game .icon{width:52px;height:52px;border-radius:4px;background:#0b9c91;color:white!important;margin-bottom:7px;box-shadow:5px 5px 0 rgba(11,156,145,.2);font-size:28px}
+.game:nth-child(5n+1) .icon{background:#a75a9b;box-shadow:5px 5px 0 #e5c9e1}
+.game:nth-child(5n+2) .icon{background:#079b98;box-shadow:5px 5px 0 #c7e7e4}
+.game:nth-child(5n+3) .icon{background:#e98724;box-shadow:5px 5px 0 #f5d9b8}
+.game:nth-child(5n+4) .icon{background:#91b936;box-shadow:5px 5px 0 #dce9bb}
+.game:nth-child(5n) .icon{background:#292c83;box-shadow:5px 5px 0 #c9cbea}
+.game h3{font-size:16px;font-weight:900;color:#183247}
+.game .meta{color:#829097;font-size:11px}
+.game .desc{color:#64747c;line-height:1.65}
+.voter{border-radius:3px;background:#e1f2ec;color:#08766f}
+.game .actions{gap:7px}
+.game .actions .btn{font-size:12px}
+.startbar{padding:14px;background:#eaf0ef;border-left:4px solid #0b9c91;border-radius:4px}
+#lobbyRequest{background:#fff4e1;border:1px solid #efc36c;border-left:4px solid #e98724;border-radius:4px}
+/* play screen */
+#gameView{background:#183247;color:#fff}
+.game-bar{background:#102738;border:0;padding:10px 16px}
+.game-bar .title{font-size:15px}
+.game-bar .timer{background:#ed6877;color:#fff;border-radius:4px}
+#standings{background:#153044;padding:9px 14px}
+.stand{border-radius:4px;background:#fff}
+.stand .rank{border-radius:3px;background:#ed6877}
+#timebarWrap{height:6px;background:#345064}
+#timebar{background:#ed6877}
+#stage{gap:16px}
+.stage-info{color:#fff}
+.stage-sub{color:#c3d2d9}
+.big-tap,.tap-area{background:#ed6877;border-radius:6px;box-shadow:7px 7px 0 #b94f64}
+.tap-area.signal{background:#0b9c91;box-shadow:7px 7px 0 #08766f}
+.choice{border-radius:5px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.choice.right{background:#0b9c91}.choice.wrong{background:#ed6877}
+.gauge-wrap{border-radius:6px;box-shadow:6px 6px 0 rgba(0,0,0,.14)}
+.cell{border-radius:5px;background:#24465d}
+.arena{background:#21445b;border:2px solid #416176;border-radius:6px}
+.avatar-dot{border-radius:5px}
+.avatar-dot .nm{border-radius:3px;background:#102738}
+.dpad button{border-radius:5px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.overlay{background:rgba(16,39,56,.96)}
+.overlay .count{color:#f7c64b}
+.result-row{border-radius:5px}
+.result-row.me{outline:3px solid #ed6877}
+#toast{border-radius:4px;background:#183247;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+@media(max-width:860px){
+ .wrap{width:min(100% - 28px,680px)}
+ #lobbyView>h1{margin-top:30px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .game{min-height:175px}
+ .game .desc{display:block;font-size:12px}
+}
+@media(max-width:420px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.game{padding:12px}.game .icon{width:44px;height:44px}.games-head{display:block}.games-head p{margin-top:4px}}
+
 </style>
 </head>
 <body>
@@ -1125,32 +1337,85 @@ function initWorld(g){
 }
 function dist(a,b){var dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy);}
 function clampPos(p){p.x=Math.max(4,Math.min(96,p.x));p.y=Math.max(6,Math.min(94,p.y));return p;}
+/* 鬼ごっこCPUの逃げ方向。鬼から離れる力に、壁からの反発・壁沿いへの滑り・
+   中央へ戻る力・他のプレイヤーとの距離を合成する。単に鬼の反対へ進むだけだと
+   端や角で外向きに進み続け、clampPosで止まって固まってしまうため。 */
+function cpuFleeVector(me,oni,others){
+  /* 16方向を試し、少し先の位置で「鬼から遠い・壁から離れている・
+     他の人と固まらない」方向を選ぶ。壁際では自然に壁沿いへ滑る。 */
+  var best=null,bestScore=-1e9;
+  for(var k=0;k<16;k++){
+    var ang=k/16*Math.PI*2,vx=Math.cos(ang),vy=Math.sin(ang);
+    var nx=me.x+vx*7,ny=me.y+vy*7;
+    if(nx<4||nx>96||ny<6||ny>94)continue;
+    var score=dist({x:nx,y:ny},oni)*2;
+    score-=Math.max(0,20-Math.min(nx-4,96-nx))*1.4;
+    score-=Math.max(0,20-Math.min(ny-6,94-ny))*1.4;
+    score-=dist({x:nx,y:ny},{x:50,y:50})*0.25;
+    (others||[]).forEach(function(o){
+      if(!o)return;
+      var od=dist({x:nx,y:ny},o);
+      if(od<13)score-=(13-od)*1.5;
+    });
+    if(score>bestScore){bestScore=score;best={x:vx,y:vy};}
+  }
+  if(best)return best;
+  var cx=50-me.x,cy=50-me.y,cm=Math.sqrt(cx*cx+cy*cy)||1;
+  return{x:cx/cm,y:cy/cm};
+}
 function worldTick(g){
   var w=cur.world;
+  if(!w.cpuState)w.cpuState={};
   /* CPU移動 */
   cur.players.forEach(function(p){
     if(!p.isCpu)return;
     var me=w.pos[p.id];if(!me)return;
-    var target=null,speed=1.15;
-    if(g.key==="coin-collect"){
+    var st=w.cpuState[p.id]||(w.cpuState[p.id]={lx:me.x,ly:me.y,stuck:0,escape:0,tx:50,ty:50,roam:0});
+    var vec=null,speed=1.15;
+    if(st.escape>0){
+      /* 固まったときの脱出: 中央寄りの目標へしばらく進む */
+      st.escape--;
+      var ex=st.tx-me.x,ey=st.ty-me.y,ed=Math.sqrt(ex*ex+ey*ey)||1;
+      vec={x:ex/ed,y:ey/ed};speed=1.35;
+    }else if(g.key==="coin-collect"){
       var best=null,bd=1e9;
       w.coins.forEach(function(c){var d=dist(me,c);if(d<bd){bd=d;best=c;}});
-      target=best;
+      if(best){var cx=best.x-me.x,cy=best.y-me.y,cd=Math.sqrt(cx*cx+cy*cy)||1;vec={x:cx/cd,y:cy/cd};}
+    }else if(w.oniId===p.id){
+      var target=null,bd2=1e9;
+      cur.players.forEach(function(o){if(o.id!==p.id&&w.pos[o.id]){var d=dist(me,w.pos[o.id]);if(d<bd2){bd2=d;target=w.pos[o.id];}}});
+      if(target){var tx2=target.x-me.x,ty2=target.y-me.y,td=Math.sqrt(tx2*tx2+ty2*ty2)||1;vec={x:tx2/td,y:ty2/td};}
+      speed=1.3;
     }else{
-      if(w.oniId===p.id){
-        var bd2=1e9;
-        cur.players.forEach(function(o){if(o.id!==p.id){var d=dist(me,w.pos[o.id]);if(d<bd2){bd2=d;target=w.pos[o.id];}}});
-        speed=1.3;
-      }else{
-        var oni=w.pos[w.oniId];
-        if(oni){target={x:me.x+(me.x-oni.x),y:me.y+(me.y-oni.y)};speed=1.2;}
+      var oni=w.pos[w.oniId];
+      if(oni&&dist(me,oni)>40){
+        /* 鬼が遠い間は端に張り付かず、内側の目標へうろうろ移動 */
+        st.roam--;
+        if(st.roam<=0||dist(me,{x:st.tx,y:st.ty})<5){
+          st.tx=20+w.rng()*60;st.ty=20+w.rng()*60;st.roam=30;
+        }
+        var rx=st.tx-me.x,ry=st.ty-me.y,rd=Math.sqrt(rx*rx+ry*ry)||1;
+        vec={x:rx/rd,y:ry/rd};speed=0.85;
+      }else if(oni){
+        var others=cur.players.filter(function(o){return o.id!==p.id&&o.id!==w.oniId;})
+          .map(function(o){return w.pos[o.id];});
+        vec=cpuFleeVector(me,oni,others);speed=1.25;
       }
     }
-    if(target){
-      var dx=target.x-me.x,dy=target.y-me.y,d=Math.sqrt(dx*dx+dy*dy)||1;
-      me.x+=dx/d*Math.min(speed,d);me.y+=dy/d*Math.min(speed,d);
+    if(vec){
+      me.x+=vec.x*speed;me.y+=vec.y*speed;
       clampPos(me);
     }
+    /* 固まり検知: 進もうとしているのに動けていなければ脱出モードへ */
+    var moved=Math.sqrt((me.x-st.lx)*(me.x-st.lx)+(me.y-st.ly)*(me.y-st.ly));
+    if(vec&&moved<0.25){
+      st.stuck++;
+      if(st.stuck>=5&&st.escape<=0){
+        st.stuck=0;st.escape=10;
+        st.tx=35+w.rng()*30;st.ty=35+w.rng()*30;
+      }
+    }else st.stuck=0;
+    st.lx=me.x;st.ly=me.y;
   });
   if(g.key==="coin-collect"){
     cur.players.forEach(function(p){
