@@ -597,8 +597,9 @@ function calcRankings(players,scores){
     r.points=rank<=RANK_POINTS.length?RANK_POINTS[rank-1]:0;});
   return rows;
 }
-function cpuTargetScore(rng,range){return range[0]+rng()*(range[1]-range[0]);}
-function cpuScoreAt(target,progress){var p=Math.max(0,Math.min(1,progress));return Math.round(target*Math.pow(p,0.92)*10)/10;}
+/* CPUのスコアは常に整数（小数点の点数を出さない） */
+function cpuTargetScore(rng,range){return Math.round(range[0]+rng()*(range[1]-range[0]));}
+function cpuScoreAt(target,progress){var p=Math.max(0,Math.min(1,progress));return Math.round(target*Math.pow(p,0.92));}
 function jankenBeats(a,b){return (a==="rock"&&b==="scissors")||(a==="scissors"&&b==="paper")||(a==="paper"&&b==="rock");}
 function jankenRoundPoints(choices){var pts={};Object.keys(choices).forEach(function(id){pts[id]=0;
   Object.keys(choices).forEach(function(other){if(other!==id&&jankenBeats(choices[id],choices[other]))pts[id]+=10;});});return pts;}
@@ -1216,7 +1217,7 @@ function hostEndGame(){
   if(!isHostLogic()||!cur||cur.phase==="result")return;
   /* CPU最終スコア確定 */
   Object.keys(cur.cpuTargets).forEach(function(id){
-    cur.scores[id]=Math.max(cur.scores[id]||0,Math.round(cur.cpuTargets[id]*10)/10);
+    cur.scores[id]=Math.max(cur.scores[id]||0,Math.round(cur.cpuTargets[id]));
   });
   var rankings=calcRankings(cur.players,cur.scores);
   rankings.forEach(function(r){totals[r.id]=(totals[r.id]||0)+r.points;});
